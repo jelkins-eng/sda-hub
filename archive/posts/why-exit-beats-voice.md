@@ -11,4 +11,4 @@ Peaceful exit builds parallel, voluntary alternatives without bureaucratic frict
 
 - YouTube Short: <a href="https://www.youtube.com/shorts/bB0RzOcLcNk">Why Exit Beats Voting</a> on <a href="https://www.youtube.com/@SelfDeterminationAdvocates">@SelfDeterminationAdvocates</a>
 - Full Essay: <a href="https://selfdeterminationadvocates.substack.com">Why Exit Beats Voting on Substack</a>
-- Interactive Audit: <a href="/projects/exit-readiness">12-Point Exit &amp; Sovereignty Readiness Score</a>
+- Interactive Audit: <a href="../projects/exit-readiness.html">12-Point Exit &amp; Sovereignty Readiness Score</a>
