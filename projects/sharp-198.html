@@ -8,6 +8,26 @@
   <link rel="canonical" href="https://selfdeterminationadvocates.com/projects/sharp-198">
   <link rel="stylesheet" href="../style.css">
   <style>
+    .filter-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+    .filter-pill {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.875rem;
+      border: 1px solid #888;
+      border-radius: 999px;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: #111827;
+      color: #ffffff;
+      border-color: #111827;
+    }
     .filter-bar {
       margin: 1.25rem 0;
     }
@@ -85,6 +105,13 @@
     <section class="featured">
       <h2>Interactive Method Explorer</h2>
       <p>Type a keyword (such as <em>money</em>, <em>privacy</em>, <em>AI</em>, <em>Nostr</em>, <em>exit</em>, or <em>audit</em>) to filter methods across all three pillars:</p>
+      <div class="filter-pills" role="group" aria-label="Filter by pillar or status">
+        <button type="button" class="filter-pill active" data-filter="all">All (13)</button>
+        <button type="button" class="filter-pill" data-filter="live">Live Content (5)</button>
+        <button type="button" class="filter-pill" data-filter="cat-0">I. Protest &amp; Persuasion</button>
+        <button type="button" class="filter-pill" data-filter="cat-1">II. Noncooperation</button>
+        <button type="button" class="filter-pill" data-filter="cat-2">III. Intervention</button>
+      </div>
       <div class="filter-bar">
         <input type="text" id="method-search" placeholder="Filter digital-era methods...">
       </div>
@@ -210,22 +237,41 @@
 
   <script>
     const searchInput = document.getElementById("method-search");
+    const pills = document.querySelectorAll(".filter-pill");
     const groups = document.querySelectorAll(".category-group");
+    let activeFilter = "all";
 
-    searchInput.addEventListener("input", function () {
+    function applyFilters() {
       const term = searchInput.value.toLowerCase().trim();
-      groups.forEach(function (group) {
+      groups.forEach(function (group, idx) {
         const cards = group.querySelectorAll(".method-card");
         let visibleCount = 0;
         cards.forEach(function (card) {
+          const isLive = card.querySelector(".status-tag.live") !== null;
+          const matchesFilter =
+            activeFilter === "all" ||
+            (activeFilter === "live" && isLive) ||
+            activeFilter === "cat-" + idx;
           const text = card.textContent.toLowerCase();
-          const match = text.includes(term);
-          card.style.display = match ? "block" : "none";
-          if (match) visibleCount++;
+          const matchesSearch = !term || text.includes(term);
+          const show = matchesFilter && matchesSearch;
+          card.style.display = show ? "block" : "none";
+          if (show) visibleCount++;
         });
         group.style.display = visibleCount > 0 ? "block" : "none";
       });
+    }
+
+    pills.forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        pills.forEach(function (p) { p.classList.remove("active"); });
+        pill.classList.add("active");
+        activeFilter = pill.getAttribute("data-filter");
+        applyFilters();
+      });
     });
+
+    searchInput.addEventListener("input", applyFilters);
   </script>
 </body>
 </html>
