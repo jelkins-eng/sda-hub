@@ -72,20 +72,6 @@
       background: #dcfce7;
       color: #166534;
     }
-    .copy-link-btn {
-      margin-left: 0.5rem;
-      padding: 0.15rem 0.5rem;
-      font-size: 0.75rem;
-      border: 1px solid #9ca3af;
-      border-radius: 4px;
-      background: transparent;
-      color: inherit;
-      cursor: pointer;
-      vertical-align: middle;
-    }
-    .copy-link-btn:hover {
-      background: #f3f4f6;
-    }
     .card-actions {
       margin-top: 0.65rem;
       display: flex;
@@ -139,7 +125,7 @@
       <p>Type a keyword (such as <em>money</em>, <em>privacy</em>, <em>AI</em>, <em>Nostr</em>, <em>exit</em>, or <em>audit</em>) to filter methods across all three pillars:</p>
       <div class="filter-pills" role="group" aria-label="Filter by pillar or status">
         <button type="button" class="filter-pill active" data-filter="all">All (13)</button>
-        <button type="button" class="filter-pill" data-filter="live">Live Content (6)</button>
+        <button type="button" class="filter-pill" data-filter="live">Live Content (7)</button>
         <button type="button" class="filter-pill" data-filter="cat-0">I. Protest &amp; Persuasion</button>
         <button type="button" class="filter-pill" data-filter="cat-1">II. Noncooperation</button>
         <button type="button" class="filter-pill" data-filter="cat-2">III. Intervention</button>
@@ -160,8 +146,10 @@
               <a href="https://www.youtube.com/watch?v=3vFrAOjOUI4" target="_blank" rel="noopener noreferrer">Watch Short &rarr;</a>
               <a href="https://selfdeterminationadvocates.substack.com/p/why-we-publish-on-static-mirrors" target="_blank" rel="noopener noreferrer">Read Substack Dispatch &rarr;</a>
             </div>
-          
-            <div class="card-actions"><button type="button" class="copy-link-btn" data-anchor="cryptographic-publishing-censorship-resistant-archives">Copy Link</button><button type="button" class="copy-link-btn nostr-share-btn" data-anchor="cryptographic-publishing-censorship-resistant-archives" data-title="Cryptographic Publishing &amp; Censorship-Resistant Archives">Share on Nostr</button></div>
+            <div class="card-actions">
+              <button type="button" class="copy-link-btn" data-anchor="cryptographic-publishing-censorship-resistant-archives">Copy Link</button>
+              <button type="button" class="copy-link-btn nostr-share-btn" data-anchor="cryptographic-publishing-censorship-resistant-archives" data-title="Cryptographic Publishing &amp; Censorship-Resistant Archives">Share on Nostr</button>
+            </div>
           </div>
 
           <div class="method-card" id="algorithmic-legitimacy-audits">
@@ -173,43 +161,66 @@
               <a href="https://www.youtube.com/shorts/CEjN5amIO9c" target="_blank" rel="noopener noreferrer">Watch Short &rarr;</a>
               <a href="https://selfdeterminationadvocates.substack.com/p/the-14-mandate" target="_blank" rel="noopener noreferrer">Read Substack Dispatch &rarr;</a>
             </div>
-          
-            <div class="card-actions"><button type="button" class="copy-link-btn" data-anchor="algorithmic-legitimacy-audits">Copy Link</button><button type="button" class="copy-link-btn nostr-share-btn" data-anchor="algorithmic-legitimacy-audits" data-title="Algorithmic &amp; Legitimacy Audits">Share on Nostr</button></div>
+            <div class="card-actions">
+              <button type="button" class="copy-link-btn" data-anchor="algorithmic-legitimacy-audits">Copy Link</button>
+              <button type="button" class="copy-link-btn nostr-share-btn" data-anchor="algorithmic-legitimacy-audits" data-title="Algorithmic &amp; Legitimacy Audits">Share on Nostr</button>
+            </div>
           </div>
 
           <div class="method-card" id="open-source-intelligence-osint-public-data-verification">
             <span class="status-tag">Planned</span>
             <h4>Open-Source Intelligence (OSINT) &amp; Public Data Verification</h4>
             <p>Using satellite imagery, public ledgers, and verifiable datasets to fact-check official narratives without relying on legacy gatekeepers.</p>
-          
-            <div class="card-actions"><button type="button" class="copy-link-btn" data-anchor="open-source-intelligence-osint-public-data-verification">Copy Link</button><button type="button" class="copy-link-btn nostr-share-btn" data-anchor="open-source-intelligence-osint-public-data-verification" data-title="Open-Source Intelligence (OSINT) &amp; Public Data Verification">Share on Nostr</button></div>
-          </div><div class="method-card" id="satirical-memetics-decentralized-framing">
+            <div class="card-actions">
+              <button type="button" class="copy-link-btn" data-anchor="open-source-intelligence-osint-public-data-verification">Copy Link</button>
+              <button type="button" class="copy-link-btn nostr-share-btn" data-anchor="open-source-intelligence-osint-public-data-verification" data-title="Open-Source Intelligence (OSINT) &amp; Public Data Verification">Share on Nostr</button>
+            </div>
+          </div>
+
+          <div class="method-card" id="satirical-memetics-decentralized-framing">
             <span class="status-tag">Planned</span>
             <h4>Satirical Memetics &amp; Decentralized Framing</h4>
             <p>Using concise visual storytelling and grassroots syndication to bypass corporate media framing and shift the Overton window.</p>
-          
-            <div class="card-actions"><button type="button" class="copy-link-btn" data-anchor="satirical-memetics-decentralized-framing">Copy Link</button><button type="button" class="copy-link-btn nostr-share-btn" data-anchor="satirical-memetics-decentralized-framing" data-title="Satirical Memetics &amp; Decentralized Framing">Share on Nostr</button></div>
+            <div class="card-actions">
+              <button type="button" class="copy-link-btn" data-anchor="satirical-memetics-decentralized-framing">Copy Link</button>
+              <button type="button" class="copy-link-btn nostr-share-btn" data-anchor="satirical-memetics-decentralized-framing" data-title="Satirical Memetics &amp; Decentralized Framing">Share on Nostr</button>
+            </div>
           </div>
-          </div>
+        </div>
 
         <div class="category-group">
           <h3>II. Digital &amp; Economic Noncooperation</h3>
 
           <div class="method-card" id="telemetry-opt-out-local-first-migration">
-            <span class="status-tag">Live Content</span>
+            <span class="status-tag live">Live Content</span>
             <h4>Telemetry Opt-Out &amp; Local-First Migration</h4>
             <p>Withdrawing personal data from surveillance ecosystems by switching to open-source operating systems (Linux), local quantized AI models, encrypted messaging, and self-hosted files.</p>
-          
-            
-            <div class="method-links"><a href="https://www.youtube.com/shorts/-GnA7OVOINw" target="_blank" rel="noopener noreferrer">Watch Short →</a> <a href="https://selfdeterminationadvocates.substack.com/p/how-to-outrun-a-hierarchy" target="_blank" rel="noopener noreferrer">Read Substack Dispatch →</a> <a href="/projects/exit-readiness">Audit Digital Sovereignty →</a></div>
-            <div class="card-actions"><button type="button" class="copy-link-btn" data-anchor="telemetry-opt-out-local-first-migration">Copy Link</button><button type="button" class="copy-link-btn nostr-share-btn" data-anchor="telemetry-opt-out-local-first-migration" data-title="Telemetry Opt-Out &amp; Local-First Migration">Share on Nostr</button></div>
-          </div><div class="method-card" id="monetary-exit-counter-economic-settlement">
-            <span class="status-tag">Planned</span>
+            <div class="method-links">
+              <a href="https://www.youtube.com/shorts/-GnA7OVOINw" target="_blank" rel="noopener noreferrer">Watch Short &rarr;</a>
+              <a href="https://selfdeterminationadvocates.substack.com/p/how-to-outrun-a-hierarchy" target="_blank" rel="noopener noreferrer">Read Substack Dispatch &rarr;</a>
+              <a href="/projects/exit-readiness">Audit Digital Sovereignty &rarr;</a>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="copy-link-btn" data-anchor="telemetry-opt-out-local-first-migration">Copy Link</button>
+              <button type="button" class="copy-link-btn nostr-share-btn" data-anchor="telemetry-opt-out-local-first-migration" data-title="Telemetry Opt-Out &amp; Local-First Migration">Share on Nostr</button>
+            </div>
+          </div>
+
+          <div class="method-card" id="monetary-exit-counter-economic-settlement">
+            <span class="status-tag live">Live Content</span>
             <h4>Monetary Exit &amp; Counter-Economic Settlement</h4>
             <p>Reducing exposure to currency debasement and financial gatekeeping through self-custodied digital assets, sound money reserves, and direct peer-to-peer trade.</p>
-          
-            <div class="card-actions"><button type="button" class="copy-link-btn" data-anchor="monetary-exit-counter-economic-settlement">Copy Link</button><button type="button" class="copy-link-btn nostr-share-btn" data-anchor="monetary-exit-counter-economic-settlement" data-title="Monetary Exit &amp; Counter-Economic Settlement">Share on Nostr</button></div>
-          </div><div class="method-card" id="jurisdictional-arbitrage-geographic-mobility">
+            <div class="method-links">
+              <a href="https://www.youtube.com/watch?v=MjOIszWuGtU" target="_blank" rel="noopener noreferrer">Watch Short &rarr;</a>
+              <a href="https://johnelkins1.substack.com/p/monetary-exit-and-counter-economic" target="_blank" rel="noopener noreferrer">Read Substack Dispatch &rarr;</a>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="copy-link-btn" data-anchor="monetary-exit-counter-economic-settlement">Copy Link</button>
+              <button type="button" class="copy-link-btn nostr-share-btn" data-anchor="monetary-exit-counter-economic-settlement" data-title="Monetary Exit &amp; Counter-Economic Settlement">Share on Nostr</button>
+            </div>
+          </div>
+
+          <div class="method-card" id="jurisdictional-arbitrage-geographic-mobility">
             <span class="status-tag live">Live Content</span>
             <h4>Jurisdictional Arbitrage &amp; Geographic Mobility</h4>
             <p>Practicing peaceful &ldquo;exit over voice&rdquo; by moving residency, remote work, and capital away from high-extraction jurisdictions toward freer environments.</p>
@@ -217,18 +228,22 @@
               <a href="https://www.youtube.com/shorts/qfjDu_vESqE" target="_blank" rel="noopener noreferrer">Watch Short &rarr;</a>
               <a href="https://selfdeterminationadvocates.substack.com/p/the-global-freedom-recession" target="_blank" rel="noopener noreferrer">Read Substack Dispatch &rarr;</a>
             </div>
-          
-            <div class="card-actions"><button type="button" class="copy-link-btn" data-anchor="jurisdictional-arbitrage-geographic-mobility">Copy Link</button><button type="button" class="copy-link-btn nostr-share-btn" data-anchor="jurisdictional-arbitrage-geographic-mobility" data-title="Jurisdictional Arbitrage &amp; Geographic Mobility">Share on Nostr</button></div>
+            <div class="card-actions">
+              <button type="button" class="copy-link-btn" data-anchor="jurisdictional-arbitrage-geographic-mobility">Copy Link</button>
+              <button type="button" class="copy-link-btn nostr-share-btn" data-anchor="jurisdictional-arbitrage-geographic-mobility" data-title="Jurisdictional Arbitrage &amp; Geographic Mobility">Share on Nostr</button>
+            </div>
           </div>
 
           <div class="method-card" id="algorithmic-boycotts-attention-withdrawal">
             <span class="status-tag">Planned</span>
             <h4>Algorithmic Boycotts &amp; Attention Withdrawal</h4>
             <p>Cutting off outrage-driven feeds, ad networks, and proprietary walled gardens in favor of RSS, direct newsletters, and intentional curation.</p>
-          
-            <div class="card-actions"><button type="button" class="copy-link-btn" data-anchor="algorithmic-boycotts-attention-withdrawal">Copy Link</button><button type="button" class="copy-link-btn nostr-share-btn" data-anchor="algorithmic-boycotts-attention-withdrawal" data-title="Algorithmic Boycotts &amp; Attention Withdrawal">Share on Nostr</button></div>
+            <div class="card-actions">
+              <button type="button" class="copy-link-btn" data-anchor="algorithmic-boycotts-attention-withdrawal">Copy Link</button>
+              <button type="button" class="copy-link-btn nostr-share-btn" data-anchor="algorithmic-boycotts-attention-withdrawal" data-title="Algorithmic Boycotts &amp; Attention Withdrawal">Share on Nostr</button>
+            </div>
           </div>
-          </div>
+        </div>
 
         <div class="category-group">
           <h3>III. Digital Nonviolent Intervention</h3>
@@ -241,8 +256,10 @@
               <a href="https://www.youtube.com/shorts/qfjDu_vESqE" target="_blank" rel="noopener noreferrer">Watch Short &rarr;</a>
               <a href="https://selfdeterminationadvocates.substack.com/p/stop-giving-the-government-credit" target="_blank" rel="noopener noreferrer">Read Substack Dispatch &rarr;</a>
             </div>
-          
-            <div class="card-actions"><button type="button" class="copy-link-btn" data-anchor="parallel-institutions-opt-in-governance">Copy Link</button><button type="button" class="copy-link-btn nostr-share-btn" data-anchor="parallel-institutions-opt-in-governance" data-title="Parallel Institutions &amp; Opt-In Governance">Share on Nostr</button></div>
+            <div class="card-actions">
+              <button type="button" class="copy-link-btn" data-anchor="parallel-institutions-opt-in-governance">Copy Link</button>
+              <button type="button" class="copy-link-btn nostr-share-btn" data-anchor="parallel-institutions-opt-in-governance" data-title="Parallel Institutions &amp; Opt-In Governance">Share on Nostr</button>
+            </div>
           </div>
 
           <div class="method-card" id="sharp-method-190-alternative-markets">
@@ -253,29 +270,42 @@
               <a href="https://www.youtube.com/shorts/UxlQOKuUCyg" target="_blank" rel="noopener noreferrer">Watch Short &rarr;</a>
               <a href="https://selfdeterminationadvocates.substack.com/p/sharp-method-190-alternative-markets" target="_blank" rel="noopener noreferrer">Read Substack Dispatch &rarr;</a>
             </div>
-          
-            <div class="card-actions"><button type="button" class="copy-link-btn" data-anchor="sharp-method-190-alternative-markets">Copy Link</button><button type="button" class="copy-link-btn nostr-share-btn" data-anchor="sharp-method-190-alternative-markets" data-title="Sharp Method #190: Alternative Markets">Share on Nostr</button></div>
+            <div class="card-actions">
+              <button type="button" class="copy-link-btn" data-anchor="sharp-method-190-alternative-markets">Copy Link</button>
+              <button type="button" class="copy-link-btn nostr-share-btn" data-anchor="sharp-method-190-alternative-markets" data-title="Sharp Method #190: Alternative Markets">Share on Nostr</button>
+            </div>
           </div>
 
-          <div class="method-card" id="personal-ai-force-multiplication-copy-link-share-on-nostr">
+          <div class="method-card" id="personal-ai-force-multiplication">
             <span class="status-tag">Planned</span>
-            <h4>Personal AI Force Multiplication <button type="button" class="copy-link-btn" data-anchor="personal-ai-force-multiplication">Copy Link</button> <button type="button" class="copy-link-btn nostr-share-btn" data-anchor="personal-ai-force-multiplication" data-title="Personal AI Force Multiplication">Share on Nostr</button></h4>
+            <h4>Personal AI Force Multiplication</h4>
             <p>Equipping individuals and small associations with open-weight AI agents for research, medical/billing audits, and media production to match institutional analytical capacity.</p>
-          
-            <div class="card-actions"><button type="button" class="copy-link-btn" data-anchor="personal-ai-force-multiplication-copy-link-share-on-nostr">Copy Link</button><button type="button" class="copy-link-btn nostr-share-btn" data-anchor="personal-ai-force-multiplication-copy-link-share-on-nostr" data-title="Personal AI Force Multiplication Copy Link Share on Nostr">Share on Nostr</button></div>
-          </div><div class="method-card" id="mesh-networking-off-grid-infrastructure-copy-link-share-on-nostr">
+            <div class="card-actions">
+              <button type="button" class="copy-link-btn" data-anchor="personal-ai-force-multiplication">Copy Link</button>
+              <button type="button" class="copy-link-btn nostr-share-btn" data-anchor="personal-ai-force-multiplication" data-title="Personal AI Force Multiplication">Share on Nostr</button>
+            </div>
+          </div>
+
+          <div class="method-card" id="mesh-networking-off-grid-infrastructure">
             <span class="status-tag">Planned</span>
-            <h4>Mesh Networking &amp; Off-Grid Infrastructure <button type="button" class="copy-link-btn" data-anchor="mesh-networking-off-grid-infrastructure">Copy Link</button> <button type="button" class="copy-link-btn nostr-share-btn" data-anchor="mesh-networking-off-grid-infrastructure" data-title="Mesh Networking &amp; Off-Grid Infrastructure">Share on Nostr</button></h4>
+            <h4>Mesh Networking &amp; Off-Grid Infrastructure</h4>
             <p>Deploying peer-to-peer radio/mesh communications, solar microgrids, and local storage so communities remain operational during network blackouts.</p>
-          
-            <div class="card-actions"><button type="button" class="copy-link-btn" data-anchor="mesh-networking-off-grid-infrastructure-copy-link-share-on-nostr">Copy Link</button><button type="button" class="copy-link-btn nostr-share-btn" data-anchor="mesh-networking-off-grid-infrastructure-copy-link-share-on-nostr" data-title="Mesh Networking &amp; Off-Grid Infrastructure Copy Link Share on Nostr">Share on Nostr</button></div>
-          </div><div class="method-card" id="agorist-marketplaces-direct-to-creator-patronage-copy-link-share-on-nostr">
+            <div class="card-actions">
+              <button type="button" class="copy-link-btn" data-anchor="mesh-networking-off-grid-infrastructure">Copy Link</button>
+              <button type="button" class="copy-link-btn nostr-share-btn" data-anchor="mesh-networking-off-grid-infrastructure" data-title="Mesh Networking &amp; Off-Grid Infrastructure">Share on Nostr</button>
+            </div>
+          </div>
+
+          <div class="method-card" id="agorist-marketplaces-direct-to-creator-patronage">
             <span class="status-tag">Planned</span>
-            <h4>Agorist Marketplaces &amp; Direct-to-Creator Patronage <button type="button" class="copy-link-btn" data-anchor="agorist-marketplaces-direct-to-creator-patronage">Copy Link</button> <button type="button" class="copy-link-btn nostr-share-btn" data-anchor="agorist-marketplaces-direct-to-creator-patronage" data-title="Agorist Marketplaces &amp; Direct-to-Creator Patronage">Share on Nostr</button></h4>
+            <h4>Agorist Marketplaces &amp; Direct-to-Creator Patronage</h4>
             <p>Connecting independent builders, educators, and buyers directly through borderless payment rails without bureaucratic intermediaries.</p>
-          
-            <div class="card-actions"><button type="button" class="copy-link-btn" data-anchor="agorist-marketplaces-direct-to-creator-patronage-copy-link-share-on-nostr">Copy Link</button><button type="button" class="copy-link-btn nostr-share-btn" data-anchor="agorist-marketplaces-direct-to-creator-patronage-copy-link-share-on-nostr" data-title="Agorist Marketplaces &amp; Direct-to-Creator Patronage Copy Link Share on Nostr">Share on Nostr</button></div>
-          </div></div>
+            <div class="card-actions">
+              <button type="button" class="copy-link-btn" data-anchor="agorist-marketplaces-direct-to-creator-patronage">Copy Link</button>
+              <button type="button" class="copy-link-btn nostr-share-btn" data-anchor="agorist-marketplaces-direct-to-creator-patronage" data-title="Agorist Marketplaces &amp; Direct-to-Creator Patronage">Share on Nostr</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -320,7 +350,6 @@
       });
     });
 
-
     document.querySelectorAll(".copy-link-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
         const anchor = btn.getAttribute("data-anchor");
@@ -332,7 +361,6 @@
         });
       });
     });
-
 
     document.querySelectorAll(".nostr-share-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
