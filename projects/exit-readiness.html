@@ -39,6 +39,14 @@
       margin-top: 0.25rem;
       transform: scale(1.15);
     }
+    .next-steps {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #ccc;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
   </style>
 </head>
 <body>
@@ -50,6 +58,9 @@
   <main>
     <section class="actions">
       <a href="../index.html" class="btn secondary">&larr; Back to Hub</a>
+      <a href="tci.html" class="btn secondary">True Consent Index &rarr;</a>
+      <a href="sharp-198.html" class="btn secondary">198 Nonviolent Methods &rarr;</a>
+      <a href="../archive/index.html" class="btn secondary">Legacy Archive</a>
       <a href="https://www.youtube.com/@SelfDeterminationAdvocates" class="btn primary" target="_blank" rel="noopener noreferrer">Watch Video Essays</a>
       <a href="https://selfdeterminationadvocates.substack.com" class="btn secondary" target="_blank" rel="noopener noreferrer">Read Dispatches</a>
     </section>
@@ -128,6 +139,13 @@
           <span><strong>Voluntary Community &amp; Trusted Allies:</strong> You maintain active relationships with independent thinkers, builders, and mutual-aid peers across borders.</span>
         </label>
       </div>
+
+      <div class="next-steps">
+        <a href="tci.html" class="btn secondary">Audit Law Consent (TCI) &rarr;</a>
+        <a href="sharp-198.html" class="btn secondary">Explore 198 Nonviolent Methods &rarr;</a>
+        <a href="../archive/index.html" class="btn secondary">Read Legacy Dispatches &rarr;</a>
+        <a href="../index.html" class="btn secondary">&larr; Hub Home</a>
+      </div>
     </section>
   </main>
 
@@ -163,7 +181,8 @@
     checkboxes.forEach(function (box) {
       box.addEventListener("change", updateScore);
     });
-const copyBtn = document.getElementById("copy-readiness-btn");
+
+    const copyBtn = document.getElementById("copy-readiness-btn");
     const copyStatus = document.getElementById("copy-readiness-status");
 
     copyBtn.addEventListener("click", function () {
@@ -195,3 +214,4 @@ const copyBtn = document.getElementById("copy-readiness-btn");
   </script>
 </body>
 </html>
+
