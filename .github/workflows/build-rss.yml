@@ -1,154 +1,51 @@
-import html
-import os
-import re
-from datetime import datetime, timezone
-from email.utils import format_datetime, parsedate_to_datetime
-import xml.etree.ElementTree as ET
+name: Build Outbound RSS Feed
 
-SITE_TITLE = "Self Determination Advocates"
-SITE_URL = "https://selfdeterminationadvocates.com"
-SITE_DESCRIPTION = "Advancing individual sovereignty, exit readiness, voluntary systems, and digital autonomy."
-HTML_DIRS = ["archive", "projects"]
-INDEX_FILE = "index.html"
-OUTPUT_FILE = "rss.xml"
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'archive/**'
+      - 'projects/**'
+      - 'index.html'
+      - 'build_rss.py'
+  workflow_dispatch:
 
-START_MARKER = "<!-- SUBSTACK-FEED:START -->"
-END_MARKER = "<!-- SUBSTACK-FEED:END -->"
+permissions:
+  contents: write
 
+jobs:
+  build-rss:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-def strip_tags(raw_html: str) -> str:
-    text = re.sub(r"<[^>]+>", " ", raw_html)
-    return re.sub(r"\s+", " ", html.unescape(text)).strip()
+      - name: Restore file commit timestamps
+        run: |
+          git ls-files -z | while IFS= read -r -d '' f; do
+            ts=$(git log -1 --format=%at -- "$f")
+            if [ -n "$ts" ]; then
+              touch -d "@$ts" "$f"
+            fi
+          done
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
-def extract_html_metadata(filepath: str) -> dict | None:
-    with open(filepath, "r", encoding="utf-8") as f:
-        content = f.read()
+      - name: Generate rss.xml
+        run: python build_rss.py
 
-    title_match = re.search(r"<title[^>]*>(.*?)</title>", content, re.IGNORECASE | re.DOTALL)
-    if not title_match:
-        return None
-    title = strip_tags(title_match.group(1))
-    title = re.sub(r"\s*[|\-–—]\s*Self Determination Advocates.*$", "", title, flags=re.IGNORECASE).strip()
-
-    desc_match = re.search(
-        r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']',
-        content,
-        re.IGNORECASE | re.DOTALL,
-    )
-    if not desc_match:
-        desc_match = re.search(
-            r'<meta[^>]+content=["\'](.*?)["\'][^>]+name=["\']description["\']',
-            content,
-            re.IGNORECASE | re.DOTALL,
-        )
-
-    if desc_match:
-        description = strip_tags(desc_match.group(1))
-    else:
-        p_match = re.search(r"<p[^>]*>(.*?)</p>", content, re.IGNORECASE | re.DOTALL)
-        description = strip_tags(p_match.group(1))[:240] if p_match else title
-
-    rel_path = filepath.replace(os.sep, "/").lstrip("./")
-    link = f"{SITE_URL}/{rel_path}"
-    mtime = os.path.getmtime(filepath)
-    pub_date = datetime.fromtimestamp(mtime, tz=timezone.utc)
-
-    return {
-        "title": title,
-        "link": link,
-        "pub_date": pub_date,
-        "description": description,
-    }
-
-
-def collect_local_pages() -> list[dict]:
-    items = []
-    for folder in HTML_DIRS:
-        if not os.path.isdir(folder):
-            continue
-        for root, _, files in os.walk(folder):
-            for fname in files:
-                if not fname.endswith(".html") or fname.lower() == "index.html":
-                    continue
-                entry = extract_html_metadata(os.path.join(root, fname))
-                if entry:
-                    items.append(entry)
-    return items
-
-
-def collect_substack_from_index() -> list[dict]:
-    if not os.path.exists(INDEX_FILE):
-        return []
-    with open(INDEX_FILE, "r", encoding="utf-8") as f:
-        content = f.read()
-
-    pattern = re.compile(
-        re.escape(START_MARKER) + r"(.*?)" + re.escape(END_MARKER),
-        flags=re.DOTALL,
-    )
-    block_match = pattern.search(content)
-    if not block_match:
-        return []
-
-    block = block_match.group(1)
-    items = []
-    for li in re.findall(r"<li>(.*?)</li>", block, flags=re.DOTALL):
-        a_match = re.search(r'<a\s+href=["\'](.*?)["\']>(.*?)</a>', li, flags=re.DOTALL)
-        if not a_match:
-            continue
-        link = html.unescape(a_match.group(1)).strip()
-        title = strip_tags(a_match.group(2))
-        time_match = re.search(r"<time[^>]*>(.*?)</time>", li, flags=re.DOTALL)
-        pub_date = datetime.now(timezone.utc)
-        if time_match:
-            raw_date = strip_tags(time_match.group(1))
-            try:
-                pub_date = parsedate_to_datetime(raw_date)
-                if pub_date.tzinfo is None:
-                    pub_date = pub_date.replace(tzinfo=timezone.utc)
-            except Exception:
-                pass
-        items.append({
-            "title": title,
-            "link": link,
-            "pub_date": pub_date,
-            "description": f"Substack Dispatch: {title}",
-        })
-    return items
-
-
-def build_rss() -> None:
-    all_items = collect_local_pages() + collect_substack_from_index()
-    all_items.sort(key=lambda x: x["pub_date"], reverse=True)
-
-    rss = ET.Element("rss", version="2.0", attrib={"xmlns:atom": "http://www.w3.org/2005/Atom"})
-    channel = ET.SubElement(rss, "channel")
-
-    ET.SubElement(channel, "title").text = SITE_TITLE
-    ET.SubElement(channel, "link").text = SITE_URL
-    ET.SubElement(channel, "description").text = SITE_DESCRIPTION
-    ET.SubElement(channel, "language").text = "en-us"
-    ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
-    ET.SubElement(channel, "atom:link", href=f"{SITE_URL}/{OUTPUT_FILE}", rel="self", type="application/rss+xml")
-
-    seen_links = set()
-    for entry in all_items[:50]:
-        if entry["link"] in seen_links:
-            continue
-        seen_links.add(entry["link"])
-        item = ET.SubElement(channel, "item")
-        ET.SubElement(item, "title").text = entry["title"]
-        ET.SubElement(item, "link").text = entry["link"]
-        ET.SubElement(item, "guid", isPermaLink="true").text = entry["link"]
-        ET.SubElement(item, "pubDate").text = format_datetime(entry["pub_date"])
-        ET.SubElement(item, "description").text = entry["description"]
-
-    ET.indent(rss, space="  ")
-    tree = ET.ElementTree(rss)
-    tree.write(OUTPUT_FILE, encoding="utf-8", xml_declaration=True)
-    print(f"Generated {OUTPUT_FILE} with {len(seen_links)} items.")
-
-
-if __name__ == "__main__":
-    build_rss()
+      - name: Commit updated rss.xml
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add rss.xml
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update outbound rss.xml"
+            git push
+          fi
