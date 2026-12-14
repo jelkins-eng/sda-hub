@@ -1,18 +1,27 @@
 # Self Determination Advocates
 
-> Exploring individual agency, practical self-reliance, and voluntary systems.
+> Advancing individual sovereignty, exit readiness, voluntary governance, nonviolent strategic action, and digital autonomy.
 
-## Core Projects & Tools
-- [Exit & Sovereignty Readiness Score](https://selfdeterminationadvocates.com/projects/exit-readiness.html): Interactive 12-point self-audit of digital independence, financial resilience, and geographic optionality.
-- [Digital-Era Nonviolent Action](https://selfdeterminationadvocates.com/projects/sharp-198.html): Interactive reference adapting Gene Sharp's 198 methods of strategic nonviolence for cryptography, AI, and decentralized networks.
-- [True Consent Index (TCI)](https://selfdeterminationadvocates.com/projects/tci.html): Mathematical framework and interactive calculator measuring actual voter turnout (T) multiplied by winner vote share (W) against the total eligible voting-age population.
-- [Legacy Archive](https://selfdeterminationadvocates.com/archive/index.html): Restored foundational essays on agorism, peaceful exit, monetary sovereignty, and digital self-defense.
+- Primary Site: https://selfdeterminationadvocates.com/
+- RSS Feed: https://selfdeterminationadvocates.com/rss.xml
+- Sitemap: https://selfdeterminationadvocates.com/sitemap.xml
+- SDA Substack: https://selfdeterminationadvocates.substack.com
+- SDA YouTube: https://www.youtube.com/@SelfDeterminationAdvocates
+- Human Progress Substack: https://johnelkins1.substack.com
+- Human Progress YouTube: https://www.youtube.com/@elkinjohn
 
-## Publications & Video Channels
-- [Self-Determination Advocates YouTube](https://www.youtube.com/@SelfDeterminationAdvocates): Video essays on philosophical sovereignty, geopolitics, practical systems, and economics.
-- [Self-Determination Advocates Substack](https://selfdeterminationadvocates.substack.com): Companion essays, reading notes, and governance frameworks.
-- [Human Progress YouTube](https://www.youtube.com/@elkinjohn): Explainers and deep dives on frontier AI, next-gen energy, biotech, and aerospace breakthroughs.
-- [Human Progress Substack](https://johnelkins1.substack.com): Written dispatches on technological and human progress.
+## Flagship Research & Tools
+- [True Consent Index (TCI)](https://selfdeterminationadvocates.com/projects/tci): Models voter turnout, electoral margins, and legislative consent against a 14% baseline.
+- [Digital-Era Nonviolent Action (Sharp 198)](https://selfdeterminationadvocates.com/projects/sharp-198): Gene Sharp's 198 nonviolent action methods adapted for cryptography, AI, and decentralized networks.
+- [Exit & Sovereignty Readiness Score](https://selfdeterminationadvocates.com/projects/exit-readiness): Interactive 12-point self-audit of digital, financial, and geographic optionality.
+
+## Archive
+- [Legacy Archive Index](https://selfdeterminationadvocates.com/archive/): Restored foundational essays and dispatches from SelfDeterminationAdvocates.org.
+- [Why Exit Beats Voice in Legacy Systems](https://selfdeterminationadvocates.com/archive/why-exit-beats-voice): Essay on peaceful exit options versus institutional voice.
+- [Network States And Voluntary Governance](https://selfdeterminationadvocates.com/archive/network-states-and-voluntary-governance): Voluntary governance models, charter communities, and modular systems.
+- [Voluntary Jurisdictions and Jurisdictional Arbitrage](https://selfdeterminationadvocates.com/archive/voluntary-jurisdictions-and-jurisdictional-arbitrage): Comparing jurisdictional rules and voluntary arrangements.
+- [Agorism and Everyday Counter-Economics](https://selfdeterminationadvocates.com/archive/agorism-and-counter-economics): Counter-economics and parallel voluntary exchange.
 
 ## Contact
 - Author: John Elkins (ElkinJohn@gmail.com)
+- Nostr: sda@selfdeterminationadvocates.com
