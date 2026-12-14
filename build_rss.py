@@ -21,6 +21,20 @@ def strip_tags(raw_html: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
+def extract_meta_description(content: str) -> str | None:
+    patterns = [
+        r'<meta[^>]+name=["\']description["\'][^>]+content="([^"]*)"',
+        r'<meta[^>]+content="([^"]*)"[^>]+name=["\']description["\']',
+        r"<meta[^>]+name=[\"']description[\"'][^>]+content='([^']*)'",
+        r"<meta[^>]+content='([^']*)'[^>]+name=[\"']description[\"']",
+    ]
+    for pattern in patterns:
+        match = re.search(pattern, content, re.IGNORECASE | re.DOTALL)
+        if match:
+            return strip_tags(match.group(1))
+    return None
+
+
 def extract_html_metadata(filepath: str) -> dict | None:
     with open(filepath, "r", encoding="utf-8") as f:
         content = f.read()
@@ -29,28 +43,16 @@ def extract_html_metadata(filepath: str) -> dict | None:
     if not title_match:
         return None
     title = strip_tags(title_match.group(1))
-    title = re.sub(r"\s*[|\-–—]\s*Self Determination Advocates.*$", "", title, flags=re.IGNORECASE).strip()
+    title = re.sub(r"\s*[|\-–—]\s*Self[\s\-]Determination Advocates.*$", "", title, flags=re.IGNORECASE).strip()
 
-    desc_match = re.search(
-        r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']',
-        content,
-        re.IGNORECASE | re.DOTALL,
-    )
-    if not desc_match:
-        desc_match = re.search(
-            r'<meta[^>]+content=["\'](.*?)["\'][^>]+name=["\']description["\']',
-            content,
-            re.IGNORECASE | re.DOTALL,
-        )
-
-    if desc_match:
-        description = strip_tags(desc_match.group(1))
-    else:
+    description = extract_meta_description(content)
+    if not description:
         p_match = re.search(r"<p[^>]*>(.*?)</p>", content, re.IGNORECASE | re.DOTALL)
         description = strip_tags(p_match.group(1))[:240] if p_match else title
 
     rel_path = filepath.replace(os.sep, "/").lstrip("./")
-    link = f"{SITE_URL}/{rel_path}"
+    clean_path = re.sub(r"\.html$", "", rel_path, flags=re.IGNORECASE)
+    link = f"{SITE_URL}/{clean_path}"
     mtime = os.path.getmtime(filepath)
     pub_date = datetime.fromtimestamp(mtime, tz=timezone.utc)
 
