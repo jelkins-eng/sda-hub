@@ -5,15 +5,8 @@
     <link>https://selfdeterminationadvocates.com</link>
     <description>Advancing individual sovereignty, exit readiness, voluntary systems, and digital autonomy.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 14 Dec 2026 01:05:15 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 01:12:48 +0000</lastBuildDate>
     <atom:link href="https://selfdeterminationadvocates.com/rss.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Personal Exit &amp; Sovereignty Readiness Score</title>
-      <link>https://selfdeterminationadvocates.com/projects/exit-readiness.html</link>
-      <guid isPermaLink="true">https://selfdeterminationadvocates.com/projects/exit-readiness.html</guid>
-      <pubDate>Sat, 12 Dec 2026 17:54:30 +0000</pubDate>
-      <description>Evaluate your personal sovereignty, jurisdictional resilience, and exit readiness across financial, legal, and geographic dimensions.</description>
-    </item>
     <item>
       <title>True Consent Index (TCI) Law Audit Tool | Self-Determination Advocates</title>
       <link>https://selfdeterminationadvocates.com/projects/tci.html</link>
@@ -27,6 +20,13 @@
       <guid isPermaLink="true">https://selfdeterminationadvocates.com/projects/sharp-198.html</guid>
       <pubDate>Sat, 12 Dec 2026 17:54:30 +0000</pubDate>
       <description>Interactive framework adapting Gene Sharp</description>
+    </item>
+    <item>
+      <title>Personal Exit &amp; Sovereignty Readiness Score</title>
+      <link>https://selfdeterminationadvocates.com/projects/exit-readiness.html</link>
+      <guid isPermaLink="true">https://selfdeterminationadvocates.com/projects/exit-readiness.html</guid>
+      <pubDate>Sat, 12 Dec 2026 17:54:30 +0000</pubDate>
+      <description>Evaluate your personal sovereignty, jurisdictional resilience, and exit readiness across financial, legal, and geographic dimensions.</description>
     </item>
     <item>
       <title>What Is True Consent? Why Voting Doesn't Equal a 100% Mandate</title>
@@ -50,18 +50,18 @@
       <description>Network States And Voluntary Governance — Dispatch from Self Determination Advocates.</description>
     </item>
     <item>
-      <title>Voluntary Jurisdictions and Jurisdictional Arbitrage</title>
-      <link>https://selfdeterminationadvocates.com/archive/voluntary-jurisdictions-and-jurisdictional-arbitrage.html</link>
-      <guid isPermaLink="true">https://selfdeterminationadvocates.com/archive/voluntary-jurisdictions-and-jurisdictional-arbitrage.html</guid>
-      <pubDate>Sat, 05 Dec 2026 17:12:22 +0000</pubDate>
-      <description>Voluntary Jurisdictions and Jurisdictional Arbitrage — Dispatch from Self Determination Advocates.</description>
-    </item>
-    <item>
       <title>Agorism and Everyday Counter-Economics</title>
       <link>https://selfdeterminationadvocates.com/archive/agorism-and-counter-economics.html</link>
       <guid isPermaLink="true">https://selfdeterminationadvocates.com/archive/agorism-and-counter-economics.html</guid>
       <pubDate>Sat, 05 Dec 2026 17:12:22 +0000</pubDate>
       <description>Agorism and Everyday Counter-Economics — Dispatch from Self Determination Advocates.</description>
+    </item>
+    <item>
+      <title>Voluntary Jurisdictions and Jurisdictional Arbitrage</title>
+      <link>https://selfdeterminationadvocates.com/archive/voluntary-jurisdictions-and-jurisdictional-arbitrage.html</link>
+      <guid isPermaLink="true">https://selfdeterminationadvocates.com/archive/voluntary-jurisdictions-and-jurisdictional-arbitrage.html</guid>
+      <pubDate>Sat, 05 Dec 2026 17:12:22 +0000</pubDate>
+      <description>Voluntary Jurisdictions and Jurisdictional Arbitrage — Dispatch from Self Determination Advocates.</description>
     </item>
     <item>
       <title>Why We Publish on Static Mirrors and Nostr Relays (Instead of Renting Our Voice)</title>
