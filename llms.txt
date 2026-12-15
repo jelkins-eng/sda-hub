@@ -10,6 +10,17 @@
 - Human Progress Substack: https://johnelkins1.substack.com
 - Human Progress YouTube: https://www.youtube.com/@elkinjohn
 
+## Core Pillars & Playlists
+- [State Coercion, Borders & Strategic Chokepoints](https://www.youtube.com/playlist?list=PLYfcupI63VhE): Institutional power shifts, border controls, and critical infrastructure bottlenecks.
+- [Agorism & Counter-Economics](https://www.youtube.com/playlist?list=PLO-Px_IsNHRA): Parallel markets, voluntary exchange, and counter-economic strategies that bypass state monopolies and gatekeepers.
+- [Digital Autonomy & Privacy](https://www.youtube.com/playlist?list=PLNw_O3cBvm9M): Encryption, OPSEC, off-grid mesh networking, OSINT, local AI workflows, algorithmic boycotts, and owning your publishing infrastructure.
+- [Network States, Seasteads & Stateless Systems](https://www.youtube.com/playlist?list=PLXfgOkYzVo5M): Voluntary governance models, charter communities, and modular maritime and off-grid concepts.
+- [Exit, Sovereignty & The True Consent Index](https://www.youtube.com/playlist?list=PLOkcDWnuQ024): Peaceful exit over voice, legitimacy metrics, and personal sovereignty readiness.
+- [Sales, Strategy & Practical Systems](https://www.youtube.com/playlist?list=PLOzKfp9NeL4c): Persuasion mechanics, nonviolent strategic action, and repeatable execution workflows.
+- [Personal Growth, Philosophy & Mindset](https://www.youtube.com/playlist?list=PLEGfAbhIc2kc): Stoic resilience, practical mētis, and disciplined daily routines.
+- [Monetary Policy, Inflation & Sound Money](https://www.youtube.com/playlist?list=PLXSLywlHR090): Central banking, currency debasement, purchasing power, and sound-money wealth defense.
+- [Market Mechanics & Economic Incentives](https://www.youtube.com/playlist?list=PLCZyiIfikowQ): Price signals, seen vs. unseen economic consequences, voluntary coordination, and market incentives.
+
 ## Flagship Research & Tools
 - [True Consent Index (TCI)](https://selfdeterminationadvocates.com/projects/tci): Models voter turnout, electoral margins, and legislative consent against a 14% baseline.
 - [Digital-Era Nonviolent Action (Sharp 198)](https://selfdeterminationadvocates.com/projects/sharp-198): Gene Sharp's 198 nonviolent action methods adapted for cryptography, AI, and decentralized networks.
