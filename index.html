@@ -8,19 +8,55 @@
   <link rel="canonical" href="https://selfdeterminationadvocates.com/">
   <link rel="alternate" type="application/rss+xml" title="Self Determination Advocates RSS Feed" href="https://selfdeterminationadvocates.com/rss.xml">
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Clean icon bar & progressive disclosure additions */
+    .social-icons { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 12px; }
+    .social-icons a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-size: 0.9rem; opacity: 0.85; }
+    .social-icons a:hover { opacity: 1; text-decoration: underline; }
+    .social-icons svg { width: 18px; height: 18px; fill: currentColor; }
+    .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 12px; }
+    .pillar-card { padding: 16px; border: 1px solid rgba(128,128,128,0.25); border-radius: 8px; }
+    .pillar-card h3 { margin-top: 0; margin-bottom: 8px; font-size: 1.05rem; }
+    .hidden-item { display: none; }
+    .more-btn { margin-top: 10px; padding: 6px 14px; font-size: 0.9rem; cursor: pointer; background: transparent; border: 1px solid currentColor; border-radius: 5px; color: inherit; }
+    .more-btn:hover { opacity: 0.8; }
+  </style>
 </head>
 <body>
   <header>
     <h1>Self Determination Advocates</h1>
     <p class="tagline">Exploring individual agency, practical self-reliance, and voluntary systems.</p>
+
+    <!-- Channel & Platform Icons (replacing heavy buttons) -->
+    <nav class="social-icons" aria-label="Channels and Dispatches">
+      <a href="https://www.youtube.com/@SelfDeterminationAdvocates" target="_blank" rel="noopener noreferrer" title="SDA YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        <span>SDA YouTube</span>
+      </a>
+      <a href="https://selfdeterminationadvocates.substack.com" target="_blank" rel="noopener noreferrer" title="SDA Substack">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.5 3H1.5v2.7h21V3zm0 5.1H1.5v2.7h21V8.1zM1.5 13.2V21l10.5-5.8L22.5 21v-7.8h-21z"/></svg>
+        <span>SDA Substack</span>
+      </a>
+      <a href="https://www.youtube.com/@elkinjohn" target="_blank" rel="noopener noreferrer" title="Human Progress YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        <span>Human Progress</span>
+      </a>
+      <a href="https://johnelkins1.substack.com" target="_blank" rel="noopener noreferrer" title="Human Progress Substack">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.5 3H1.5v2.7h21V3zm0 5.1H1.5v2.7h21V8.1zM1.5 13.2V21l10.5-5.8L22.5 21v-7.8h-21z"/></svg>
+        <span>HP Substack</span>
+      </a>
+      <a href="https://primal.net/p/npub1nr8edpccalhdkqt894kejt0fne23h22chgkjs2q9a5fjgllj929q5cah89" target="_blank" rel="noopener noreferrer" title="Nostr Profile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm3.5 14.5h-2.2l-3.6-5.4v5.4H7.5v-9h2.2l3.6 5.4V7.5h2.2z"/></svg>
+        <span>Nostr</span>
+      </a>
+    </nav>
   </header>
 
   <main>
+    <!-- Primary Call to Action -->
     <section class="actions">
-      <a href="https://www.youtube.com/@SelfDeterminationAdvocates" class="btn primary" target="_blank" rel="noopener noreferrer">SDA YouTube</a>
-      <a href="https://selfdeterminationadvocates.substack.com" class="btn secondary" target="_blank" rel="noopener noreferrer">SDA Substack</a>
-      <a href="https://www.youtube.com/@elkinjohn" class="btn secondary" target="_blank" rel="noopener noreferrer">Human Progress YouTube</a>
-      <a href="https://johnelkins1.substack.com" class="btn secondary" target="_blank" rel="noopener noreferrer">Human Progress Substack</a>
+      <a href="projects/exit-readiness.html" class="btn primary">Take the Exit Readiness Score</a>
+      <a href="projects/tci.html" class="btn secondary">Explore True Consent Index</a>
     </section>
 
     <section class="mission">
@@ -28,21 +64,43 @@
       <p>We examine how individuals and communities build resilience, autonomy, and voluntary cooperation in a rapidly changing world.</p>
     </section>
 
-    <section class="featured">
-      <h2>Core Pillars &amp; Playlists</h2>
-      <ul>
-        <li><a href="https://www.youtube.com/playlist?list=PLYfcupI63VhE" target="_blank" rel="noopener noreferrer">State Coercion, Borders &amp; Strategic Chokepoints</a> &mdash; Institutional power shifts, border controls, and critical infrastructure bottlenecks.</li>
-        <li><a href="https://www.youtube.com/playlist?list=PLO-Px_IsNHRA" target="_blank" rel="noopener noreferrer">Agorism &amp; Counter-Economics</a> &mdash; Parallel markets, voluntary exchange, and counter-economic strategies that bypass state monopolies and gatekeepers.</li>
-        <li><a href="https://www.youtube.com/playlist?list=PLNw_O3cBvm9M" target="_blank" rel="noopener noreferrer">Digital Autonomy &amp; Privacy</a> &mdash; Encryption, OPSEC, off-grid mesh networking, OSINT, local AI workflows, algorithmic boycotts, and owning your publishing infrastructure.</li>
-        <li><a href="https://www.youtube.com/playlist?list=PLXfgOkYzVo5M" target="_blank" rel="noopener noreferrer">Network States, Seasteads &amp; Stateless Systems</a> &mdash; Voluntary governance models, charter communities, and modular maritime and off-grid concepts.</li>
-        <li><a href="https://www.youtube.com/playlist?list=PLOkcDWnuQ024" target="_blank" rel="noopener noreferrer">Exit, Sovereignty &amp; The True Consent Index</a> &mdash; Peaceful exit over voice, legitimacy metrics, and personal sovereignty readiness.</li>
-        <li><a href="https://www.youtube.com/playlist?list=PLOzKfp9NeL4c" target="_blank" rel="noopener noreferrer">Sales, Strategy &amp; Practical Systems</a> &mdash; Persuasion mechanics, nonviolent strategic action, and repeatable execution workflows.</li>
-        <li><a href="https://www.youtube.com/playlist?list=PLEGfAbhIc2kc" target="_blank" rel="noopener noreferrer">Personal Growth, Philosophy &amp; Mindset</a> &mdash; Stoic resilience, practical m&#275;tis, and disciplined daily routines.</li>
-        <li><a href="https://www.youtube.com/playlist?list=PLXSLywlHR090" target="_blank" rel="noopener noreferrer">Monetary Policy, Inflation &amp; Sound Money</a> &mdash; Central banking, currency debasement, purchasing power, and sound-money wealth defense.</li>
-        <li><a href="https://www.youtube.com/playlist?list=PLCZyiIfikowQ" target="_blank" rel="noopener noreferrer">Market Mechanics &amp; Economic Incentives</a> &mdash; Price signals, seen vs. unseen economic consequences, voluntary coordination, and market incentives.</li>
-      </ul>
+    <!-- Separated Section 1: The Three Pillars -->
+    <section class="pillars">
+      <h2>The Three Pillars of Personal Sovereignty</h2>
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <h3>1. Digital Autonomy</h3>
+          <p>Owning your publishing infrastructure, encryption, local AI workflows, and censorship-resistant identity.</p>
+        </div>
+        <div class="pillar-card">
+          <h3>2. Financial &amp; Counter-Economic Resilience</h3>
+          <p>Sound-money wealth defense, parallel markets, and voluntary exchange outside institutional choke points.</p>
+        </div>
+        <div class="pillar-card">
+          <h3>3. Geographic &amp; Governance Optionality</h3>
+          <p>Peaceful exit over voice, voluntary governance models, and measuring genuine consent.</p>
+        </div>
+      </div>
     </section>
 
+    <!-- Separated Section 2: Video Playlists (Chunked with More button) -->
+    <section class="featured">
+      <h2>Video Library (9 Playlists)</h2>
+      <ul id="playlist-list">
+        <li><a href="https://www.youtube.com/playlist?list=PLOkcDWnuQ024" target="_blank" rel="noopener noreferrer">Exit, Sovereignty &amp; The True Consent Index</a> &mdash; Peaceful exit over voice, legitimacy metrics, and personal sovereignty readiness.</li>
+        <li><a href="https://www.youtube.com/playlist?list=PLNw_O3cBvm9M" target="_blank" rel="noopener noreferrer">Digital Autonomy &amp; Privacy</a> &mdash; Encryption, OPSEC, off-grid mesh networking, OSINT, local AI workflows, algorithmic boycotts, and owning your publishing infrastructure.</li>
+        <li><a href="https://www.youtube.com/playlist?list=PLO-Px_IsNHRA" target="_blank" rel="noopener noreferrer">Agorism &amp; Counter-Economics</a> &mdash; Parallel markets, voluntary exchange, and counter-economic strategies that bypass state monopolies and gatekeepers.</li>
+        <li class="hidden-item"><a href="https://www.youtube.com/playlist?list=PLXfgOkYzVo5M" target="_blank" rel="noopener noreferrer">Network States, Seasteads &amp; Stateless Systems</a> &mdash; Voluntary governance models, charter communities, and modular maritime and off-grid concepts.</li>
+        <li class="hidden-item"><a href="https://www.youtube.com/playlist?list=PLYfcupI63VhE" target="_blank" rel="noopener noreferrer">State Coercion, Borders &amp; Strategic Chokepoints</a> &mdash; Institutional power shifts, border controls, and critical infrastructure bottlenecks.</li>
+        <li class="hidden-item"><a href="https://www.youtube.com/playlist?list=PLXSLywlHR090" target="_blank" rel="noopener noreferrer">Monetary Policy, Inflation &amp; Sound Money</a> &mdash; Central banking, currency debasement, purchasing power, and sound-money wealth defense.</li>
+        <li class="hidden-item"><a href="https://www.youtube.com/playlist?list=PLCZyiIfikowQ" target="_blank" rel="noopener noreferrer">Market Mechanics &amp; Economic Incentives</a> &mdash; Price signals, seen vs. unseen economic consequences, voluntary coordination, and market incentives.</li>
+        <li class="hidden-item"><a href="https://www.youtube.com/playlist?list=PLOzKfp9NeL4c" target="_blank" rel="noopener noreferrer">Sales, Strategy &amp; Practical Systems</a> &mdash; Persuasion mechanics, nonviolent strategic action, and repeatable execution workflows.</li>
+        <li class="hidden-item"><a href="https://www.youtube.com/playlist?list=PLEGfAbhIc2kc" target="_blank" rel="noopener noreferrer">Personal Growth, Philosophy &amp; Mindset</a> &mdash; Stoic resilience, practical m&#275;tis, and disciplined daily routines.</li>
+      </ul>
+      <button type="button" class="more-btn" id="toggle-playlists">Show All 9 Playlists</button>
+    </section>
+
+    <!-- Chunked Substack Dispatches (Automation Markers Preserved) -->
     <section class="substack">
       <h2>Latest Substack Dispatches</h2>
       <!-- SUBSTACK-FEED:START -->
@@ -54,6 +112,7 @@
   <li><a href="https://selfdeterminationadvocates.substack.com/p/your-government-has-only-14-consent">Your Government Has Only 14% Consent</a> <time>Thu, 26 Nov 2026 17:34:36 GMT</time></li>
 </ul>
 <!-- SUBSTACK-FEED:END -->
+      <button type="button" class="more-btn" id="toggle-articles" style="display:none;">Show More Dispatches</button>
     </section>
 
     <section class="projects">
@@ -70,5 +129,30 @@
   <footer>
     <p>&copy; 2026 Self Determination Advocates &bull; <a href="/rss.xml">RSS Feed</a> &bull; Nostr: <a href="https://primal.net/p/npub1nr8edpccalhdkqt894kejt0fne23h22chgkjs2q9a5fjgllj929q5cah89" target="_blank" rel="noopener noreferrer">sda@selfdeterminationadvocates.com</a> &bull; Contact: <a href="mailto:ElkinJohn@gmail.com">ElkinJohn@gmail.com</a></p>
   </footer>
+
+  <script>
+    // Toggle remaining playlists
+    const plBtn = document.getElementById('toggle-playlists');
+    plBtn.addEventListener('click', () => {
+      const hidden = document.querySelectorAll('#playlist-list .hidden-item');
+      const isHidden = hidden[0].style.display !== 'list-item';
+      hidden.forEach(el => el.style.display = isHidden ? 'list-item' : 'none');
+      plBtn.textContent = isHidden ? 'Show Fewer Playlists' : 'Show All 9 Playlists';
+    });
+
+    // Automatically chunk Substack feed to first 3 items even after RSS updates
+    const feedItems = document.querySelectorAll('.substack-feed li');
+    const artBtn = document.getElementById('toggle-articles');
+    if (feedItems.length > 3) {
+      feedItems.forEach((item, idx) => { if (idx >= 3) item.style.display = 'none'; });
+      artBtn.style.display = 'inline-block';
+      let expanded = false;
+      artBtn.addEventListener('click', () => {
+        expanded = !expanded;
+        feedItems.forEach((item, idx) => { if (idx >= 3) item.style.display = expanded ? 'list-item' : 'none'; });
+        artBtn.textContent = expanded ? 'Show Fewer Dispatches' : `Show All ${feedItems.length} Dispatches`;
+      });
+    }
+  </script>
 </body>
 </html>
