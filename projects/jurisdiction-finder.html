@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jurisdiction Finder | selfdeterminationadvocates.com</title>
+  <style>
+    /* ==========================================================================
+       Design Tokens & Base Styles (100% Zero-Dependency, Utilitarian Palette)
+       ========================================================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent-emerald: #059669;
+      --accent-emerald-bg: #ecfdf5;
+      --accent-emerald-border: #a7f3d0;
+
+      --accent-amber: #b45309;
+      --accent-amber-bg: #fffbeb;
+      --accent-amber-border: #fde68a;
+
+      --accent-slate: #334155;
+      --accent-slate-hover: #1e293b;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 96px; /* Room for sticky compare bar */
+    }
+
+    a {
+      color: var(--accent-emerald);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button, select, input {
+      font-family: inherit;
+    }
+
+    /* ==========================================================================
+       Layout Container
+       ========================================================================== */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       Header & Trio Breadcrumb
+       ========================================================================== */
+    .site-header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      padding: 20px 0 24px;
+      margin-bottom: 24px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .breadcrumb-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .breadcrumb-step.active {
+      background: var(--accent-emerald-bg);
+      border-color: var(--accent-emerald-border);
+      color: var(--accent-emerald);
+      font-weight: 600;
+    }
+
+    .breadcrumb-arrow {
+      color: var(--border-strong);
+      font-weight: 600;
+    }
+
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .header-title h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .header-title p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-top: 6px;
+      max-width: 660px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       Buttons
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent-emerald);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #047857;
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-subtle);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border-color: transparent;
+      padding: 6px 10px;
+      font-size: 0.8125rem;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       Main Two-Column Workspace
+       ========================================================================== */
+    .workspace {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       Sidebar: Controls (Stage 1 Filters + Stage 2 Weights)
+       ========================================================================== */
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .panel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .panel-header h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stage-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .control-group {
+      margin-bottom: 16px;
+    }
+
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .select-input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    .select-input:focus {
+      outline: 2px solid var(--accent-emerald);
+      outline-offset: 1px;
+    }
+
+    .checkbox-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent-emerald);
+      cursor: pointer;
+    }
+
+    .checkbox-item:hover {
+      color: var(--text-primary);
+    }
+
+    /* Weight Sliders */
+    .slider-item {
+      margin-bottom: 14px;
+    }
+
+    .slider-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+
+    .slider-name {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .slider-value {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      background: var(--accent-emerald-bg);
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: var(--accent-emerald);
+      cursor: pointer;
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Custom JSON Loader */
+    .json-loader-panel {
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .json-loader-panel summary {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .json-loader-panel summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .json-loader-body {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .json-loader-body input[type="file"] {
+      margin-top: 8px;
+      width: 100%;
+      font-size: 0.75rem;
+    }
+
+    .status-msg {
+      margin-top: 8px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .status-msg.ok {
+      color: var(--accent-emerald);
+    }
+
+    .status-msg.err {
+      color: #b91c1c;
+    }
+
+    /* ==========================================================================
+       Results Header & Cards
+       ========================================================================== */
+    .results-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+
+    .results-count {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .results-count span {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .j-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .j-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .j-card.selected-compare {
+      border-color: var(--accent-emerald);
+      box-shadow: 0 0 0 1px var(--accent-emerald), var(--shadow-sm);
+    }
+
+    .j-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .j-identity {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .rank-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--accent-slate);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .rank-badge.top-1 {
+      background: var(--accent-emerald);
+    }
+
+    .j-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .j-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.75rem;
+    }
+
+    .score-summary {
+      text-align: right;
+      min-width: 110px;
+    }
+
+    .score-pct {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--accent-emerald);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .score-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    /* Pillar Mini-Bars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px 16px;
+      padding: 14px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+    }
+
+    .pillar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pillar-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .pillar-score-num {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .tbd-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--accent-amber-bg);
+      border: 1px solid var(--accent-amber-border);
+      color: var(--accent-amber);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .bar-track {
+      height: 6px;
+      background: var(--border-light);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent-emerald);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .bar-track.is-tbd {
+      background: repeating-linear-gradient(
+        45deg,
+        var(--accent-amber-bg),
+        var(--accent-amber-bg) 4px,
+        #fef3c7 4px,
+        #fef3c7 8px
+      );
+      border: 1px solid var(--accent-amber-border);
+    }
+
+    /* Notes */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .notes-grid {
+        grid-template-columns: 1fr;
+      }
+      .score-summary {
+        text-align: left;
+      }
+    }
+
+    .note-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8125rem;
+      line-height: 1.45;
+    }
+
+    .note-box strong {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    .note-best {
+      background: var(--accent-emerald-bg);
+      border: 1px solid var(--accent-emerald-border);
+      color: #064e3b;
+    }
+
+    .note-best strong {
+      color: var(--accent-emerald);
+    }
+
+    .note-watch {
+      background: var(--accent-amber-bg);
+      border: 1px solid var(--accent-amber-border);
+      color: #78350f;
+    }
+
+    .note-watch strong {
+      color: var(--accent-amber);
+    }
+
+    /* Card Footer */
+    .j-card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-light);
+    }
+
+    .compare-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      user-select: none;
+    }
+
+    .compare-toggle:hover {
+      background: var(--bg-subtle);
+    }
+
+    .compare-toggle.checked {
+      background: var(--accent-emerald-bg);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .compare-toggle input {
+      accent-color: var(--accent-emerald);
+      cursor: pointer;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 48px 24px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-secondary);
+    }
+
+    .empty-state h3 {
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 0.875rem;
+      margin-bottom: 16px;
+    }
+
+    /* ==========================================================================
+       Sticky Compare Bar
+       ========================================================================== */
+    .compare-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--accent-slate);
+      color: #ffffff;
+      padding: 12px 20px;
+      box-shadow: var(--shadow-lg);
+      z-index: 40;
+      transform: translateY(100%);
+      transition: transform 0.2s ease;
+    }
+
+    .compare-bar.visible {
+      transform: translateY(0);
+    }
+
+    .compare-bar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .compare-bar-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+    }
+
+    .compare-chip {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .compare-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       Side-by-Side Comparison Modal
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      max-width: 960px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-light);
+    }
+
+    .modal-header {
+      position: sticky;
+      top: 0;
+      background: var(--bg-surface);
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .modal-header h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 560px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-light);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .compare-table thead th {
+      background: var(--bg-page);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .compare-table .row-label {
+      font-weight: 600;
+      color: var(--text-secondary);
+      width: 210px;
+      background: var(--bg-page);
+    }
+
+    .compare-table .section-row td {
+      background: var(--bg-subtle);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      padding: 7px 12px;
+    }
+
+    .next-step-footer {
+      margin-top: 28px;
+      padding: 16px 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    /* Inline Message Banner (No alert()) */
+    .toast-banner {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      background: var(--accent-slate);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification (replaces alert()) -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- Header & Trio Pipeline Breadcrumb -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Self-Determination Advocates tool pipeline">
+        <a class="breadcrumb-step" href="/projects/tci.html">1. Diagnose · True Consent Index</a>
+        <span class="breadcrumb-arrow" aria-hidden="true">→</span>
+        <a class="breadcrumb-step" href="/projects/exit-readiness.html">2. Prepare · Exit Readiness</a>
+        <span class="breadcrumb-arrow" aria-hidden="true">→</span>
+        <span class="breadcrumb-step active" aria-current="page">3. Choose · Jurisdiction Finder</span>
+      </nav>
+
+      <div class="header-row">
+        <div class="header-title">
+          <h1>Jurisdiction Finder</h1>
+          <p>
+            A two-stage, self-directed tool to filter dealbreakers and score places by your personal priorities.
+            Runs 100% client-side with zero backend or tracking.
+          </p>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="resetAllTopBtn" class="btn btn-secondary">Reset Filters &amp; Weights</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="container">
+    <div class="workspace">
+
+      <!-- Left Column: Stage 1 Hard Filters + Stage 2 Weights + Custom JSON -->
+      <aside class="controls-panel" aria-label="Filters and scoring controls">
+
+        <!-- Stage 1: Hard Filters -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <h2>Hard Filters</h2>
+            <span class="stage-badge">Stage 1 · Pass/Fail</span>
+          </div>
+
+          <div class="control-group">
+            <label for="budgetSelect" class="control-label">Monthly Budget Ceiling</label>
+            <select id="budgetSelect" class="select-input">
+              <option value="all">All budgets</option>
+              <option value="under-1000">Under $1,000 / mo</option>
+              <option value="1000-2000">Up to $2,000 / mo</option>
+              <option value="2000+">$2,000+ / mo</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Visa / Stay Model (Match any)</span>
+            <div class="checkbox-list" id="visaFilters">
+              <label class="checkbox-item">
+                <input type="checkbox" value="visa-free-short" />
+                <span>Visa-free short stay (30–90 days)</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="renewable-tourist" />
+                <span>Renewable tourist</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="digital-nomad" />
+                <span>Digital nomad visa</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="long-term-residency" />
+                <span>Long-term residency path</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Climate / Environment (Must have all selected)</span>
+            <div class="checkbox-list" id="climateFilters">
+              <label class="checkbox-item">
+                <input type="checkbox" value="coastal" />
+                <span>Coastal</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="mountain-cooler" />
+                <span>Mountain / cooler</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="tropical" />
+                <span>Tropical</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="urban-walkable" />
+                <span>Urban walkable</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Hard Red Lines</span>
+            <div class="checkbox-list">
+              <label class="checkbox-item">
+                <input type="checkbox" id="reqEnglish" />
+                <span>English basics friendly</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" id="reqInternet" />
+                <span>Reliable fiber / mobile internet</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="button" id="resetFiltersBtn" class="btn btn-secondary" style="width: 100%; margin-top: 6px;">
+            Reset Filters
+          </button>
+        </section>
+
+        <!-- Stage 2: Scoring Weights -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <h2>Priority Weights</h2>
+            <span class="stage-badge">Stage 2 · 0–100%</span>
+          </div>
+          <p style="font-size: 0.76rem; color: var(--text-muted); margin-bottom: 14px;">
+            Unverified (<strong>TBD</strong>) pillars are excluded from the denominator so locations are not penalized for missing data.
+          </p>
+
+          <div id="slidersContainer"></div>
+        </section>
+
+        <!-- Optional Custom JSON Loader -->
+        <details class="json-loader-panel">
+          <summary>
+            <span>Load custom jurisdictions.json</span>
+            <span aria-hidden="true">+</span>
+          </summary>
+          <div class="json-loader-body">
+            <p>Test your own dataset locally without editing this file. Must match the starter schema.</p>
+            <input type="file" id="jsonFileInput" accept=".json,application/json" />
+            <div id="jsonStatus" class="status-msg" role="status"></div>
+            <button type="button" id="restoreDefaultBtn" class="btn btn-ghost" style="margin-top: 6px; padding-left: 0; display: none;">
+              Restore default 5 sample locations
+            </button>
+          </div>
+        </details>
+
+      </aside>
+
+      <!-- Right Column: Results List -->
+      <section aria-label="Ranked jurisdiction results">
+        <div class="results-toolbar">
+          <div class="results-count" id="resultsCount">Showing 5 of 5 jurisdictions</div>
+          <div style="font-size: 0.78rem; color: var(--text-muted);">
+            Sorted descending by live weighted score
+          </div>
+        </div>
+
+        <div id="cardsContainer" class="cards-grid"></div>
+
+        <div class="next-step-footer">
+          <span>Found a top match? Check your personal, financial, and logistical readiness before booking a flight.</span>
+          <a href="/projects/exit-readiness.html" class="btn btn-secondary">Go to Exit Readiness →</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Sticky Compare Bar -->
+  <div id="compareBar" class="compare-bar" role="region" aria-label="Compare selected jurisdictions">
+    <div class="compare-bar-inner">
+      <div class="compare-bar-info">
+        <strong>Compare shortlist (<span id="compareCount">0</span>/3):</strong>
+        <span id="compareChips"></span>
+      </div>
+      <div class="compare-bar-actions">
+        <button type="button" id="clearCompareBtn" class="btn btn-ghost" style="color: #e2e8f0;">Clear</button>
+        <button type="button" id="openCompareBtn" class="btn btn-primary" disabled>Compare Side-by-Side</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Comparison Modal -->
+  <div id="compareModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="compareModalTitle">Side-by-Side Comparison</h2>
+        <button type="button" id="closeCompareBtn" class="btn btn-secondary">Close</button>
+      </div>
+      <div class="modal-body" id="compareTableContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       Embedded Default Dataset (Starter jurisdictions.json)
+       ========================================================================== */
+    const DEFAULT_DATASET = {
+      meta: {
+        version: "1.0",
+        lastUpdated: "2026-12-27",
+        scale: "0-10",
+        notes: "Null values are treated as TBD and excluded from the weighted average denominator."
+      },
+      jurisdictions: [
+        {
+          id: "pattaya-th",
+          name: "Pattaya, Thailand",
+          region: "Southeast Asia",
+          filters: {
+            budgetTier: "1000-2000",
+            monthlyEstimateUsd: 1250,
+            visaModels: ["visa-free-short", "renewable-tourist", "digital-nomad"],
+            climateTags: ["coastal", "tropical", "urban-walkable"],
+            englishBasicsFriendly: true,
+            reliableInternet: true
+          },
+          scores: {
+            costPurchasingPower: 9,
+            entryRenewalFriction: 7,
+            ruleOfLawAutonomy: 6,
+            digitalPhysicalMobility: 8,
+            socialLifestyleFit: 8
+          },
+          notes: {
+            bestFor: "Low-cost coastal base with modern malls, strong fiber internet, and easy walkability.",
+            watchOutFor: "Track visa-exempt entry rules and 90-day reporting closely; heat and humidity peak March–May."
+          }
+        },
+        {
+          id: "chiang-mai-th",
+          name: "Chiang Mai, Thailand",
+          region: "Southeast Asia",
+          filters: {
+            budgetTier: "under-1000",
+            monthlyEstimateUsd: 950,
+            visaModels: ["visa-free-short", "renewable-tourist", "digital-nomad"],
+            climateTags: ["mountain-cooler", "tropical", "urban-walkable"],
+            englishBasicsFriendly: true,
+            reliableInternet: true
+          },
+          scores: {
+            costPurchasingPower: 9,
+            entryRenewalFriction: 7,
+            ruleOfLawAutonomy: 6,
+            digitalPhysicalMobility: 7,
+            socialLifestyleFit: 9
+          },
+          notes: {
+            bestFor: "Quiet, budget-friendly creative work with strong coffee-shop and coworking infrastructure.",
+            watchOutFor: "Annual burning season brings poor air quality roughly from February through April."
+          }
+        },
+        {
+          id: "angeles-city-ph",
+          name: "Angeles City, Philippines",
+          region: "Southeast Asia",
+          filters: {
+            budgetTier: "1000-2000",
+            monthlyEstimateUsd: 1150,
+            visaModels: ["visa-free-short", "renewable-tourist"],
+            climateTags: ["tropical", "urban-walkable"],
+            englishBasicsFriendly: true,
+            reliableInternet: true
+          },
+          scores: {
+            costPurchasingPower: 8,
+            entryRenewalFriction: 9,
+            ruleOfLawAutonomy: 6,
+            digitalPhysicalMobility: 6,
+            socialLifestyleFit: 7
+          },
+          notes: {
+            bestFor: "Widespread English fluency and straightforward tourist visa extensions for multi-month stays.",
+            watchOutFor: "Variable sidewalk walkability and occasional local power or internet hiccups."
+          }
+        },
+        {
+          id: "siem-reap-kh",
+          name: "Siem Reap, Cambodia",
+          region: "Southeast Asia",
+          filters: {
+            budgetTier: "under-1000",
+            monthlyEstimateUsd: 850,
+            visaModels: ["visa-free-short", "renewable-tourist", "long-term-residency"],
+            climateTags: ["tropical", "urban-walkable"],
+            englishBasicsFriendly: true,
+            reliableInternet: true
+          },
+          scores: {
+            costPurchasingPower: 9,
+            entryRenewalFriction: 8,
+            ruleOfLawAutonomy: 5,
+            digitalPhysicalMobility: 6,
+            socialLifestyleFit: 7
+          },
+          notes: {
+            bestFor: "Ultra-low monthly burn rate, relaxed pace, and dual-currency (USD/riel) convenience.",
+            watchOutFor: "Smaller international transit hub and limited specialist healthcare compared to Thailand."
+          }
+        },
+        {
+          id: "penang-my",
+          name: "George Town (Penang), Malaysia",
+          region: "Southeast Asia",
+          filters: {
+            budgetTier: "1000-2000",
+            monthlyEstimateUsd: 1450,
+            visaModels: ["visa-free-short", "digital-nomad", "long-term-residency"],
+            climateTags: ["coastal", "tropical", "urban-walkable"],
+            englishBasicsFriendly: true,
+            reliableInternet: true
+          },
+          scores: {
+            costPurchasingPower: 7,
+            entryRenewalFriction: 8,
+            ruleOfLawAutonomy: 7,
+            digitalPhysicalMobility: 9,
+            socialLifestyleFit: null
+          },
+          notes: {
+            bestFor: "High-reliability infrastructure, English-friendly daily life, and easy regional flight connections.",
+            watchOutFor: "Slightly higher housing costs than Thailand or Cambodia; socialLifestyleFit is set to null to test TBD handling."
+          }
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       Scoring Pillars Definition & App State
+       ========================================================================== */
+    const PILLARS = [
+      { key: "costPurchasingPower", label: "Cost & Purchasing Power" },
+      { key: "entryRenewalFriction", label: "Entry & Renewal Friction" },
+      { key: "ruleOfLawAutonomy", label: "Rule-of-Law & Autonomy" },
+      { key: "digitalPhysicalMobility", label: "Digital & Physical Mobility" },
+      { key: "socialLifestyleFit", label: "Social & Lifestyle Fit" }
+    ];
+
+    const WEIGHT_LABELS = {
+      1: "Low (1×)",
+      2: "Med (2×)",
+      3: "High (3×)"
+    };
+
+    const BUDGET_TIER_RANK = {
+      "under-1000": 1,
+      "1000-2000": 2,
+      "2000+": 3
+    };
+
+    const TAG_LABELS = {
+      "visa-free-short": "Visa-free short",
+      "renewable-tourist": "Renewable tourist",
+      "digital-nomad": "Digital nomad",
+      "long-term-residency": "Long-term residency",
+      "coastal": "Coastal",
+      "mountain-cooler": "Mountain / cooler",
+      "tropical": "Tropical",
+      "urban-walkable": "Urban walkable"
+    };
+
+    let currentDataset = JSON.parse(JSON.stringify(DEFAULT_DATASET));
+    let compareIds = new Set();
+
+    let weights = {
+      costPurchasingPower: 2,
+      entryRenewalFriction: 2,
+      ruleOfLawAutonomy: 2,
+      digitalPhysicalMobility: 2,
+      socialLifestyleFit: 2
+    };
+
+    /* ==========================================================================
+       DOM References
+       ========================================================================== */
+    const budgetSelect = document.getElementById("budgetSelect");
+    const visaFiltersEl = document.getElementById("visaFilters");
+    const climateFiltersEl = document.getElementById("climateFilters");
+    const reqEnglishEl = document.getElementById("reqEnglish");
+    const reqInternetEl = document.getElementById("reqInternet");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+    const resetAllTopBtn = document.getElementById("resetAllTopBtn");
+    const slidersContainer = document.getElementById("slidersContainer");
+    const resultsCountEl = document.getElementById("resultsCount");
+    const cardsContainer = document.getElementById("cardsContainer");
+
+    const compareBar = document.getElementById("compareBar");
+    const compareCountEl = document.getElementById("compareCount");
+    const compareChipsEl = document.getElementById("compareChips");
+    const clearCompareBtn = document.getElementById("clearCompareBtn");
+    const openCompareBtn = document.getElementById("openCompareBtn");
+    const compareModal = document.getElementById("compareModal");
+    const closeCompareBtn = document.getElementById("closeCompareBtn");
+    const compareTableContainer = document.getElementById("compareTableContainer");
+
+    const jsonFileInput = document.getElementById("jsonFileInput");
+    const jsonStatus = document.getElementById("jsonStatus");
+    const restoreDefaultBtn = document.getElementById("restoreDefaultBtn");
+    const toastBanner = document.getElementById("toastBanner");
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastBanner.textContent = msg;
+      toastBanner.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastBanner.classList.remove("show"), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /* ==========================================================================
+       Render Weight Sliders
+       ========================================================================== */
+    function renderSliders() {
+      slidersContainer.innerHTML = PILLARS.map((p) => {
+        const w = weights[p.key];
+        return `
+          <div class="slider-item">
+            <div class="slider-header">
+              <label class="slider-name" for="slider-${p.key}">${escapeHtml(p.label)}</label>
+              <span class="slider-value" id="val-${p.key}">${WEIGHT_LABELS[w]}</span>
+            </div>
+            <input
+              type="range"
+              id="slider-${p.key}"
+              class="range-input"
+              min="1"
+              max="3"
+              step="1"
+              value="${w}"
+              data-key="${p.key}"
+            />
+            <div class="slider-ticks">
+              <span>Low</span>
+              <span>Med</span>
+              <span>High</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      slidersContainer.querySelectorAll('input[type="range"]').forEach((input) => {
+        input.addEventListener("input", (e) => {
+          const key = e.target.dataset.key;
+          const val = Number(e.target.value);
+          weights[key] = val;
+          document.getElementById(`val-${key}`).textContent = WEIGHT_LABELS[val];
+          renderResults();
+        });
+      });
+    }
+
+    /* ==========================================================================
+       Stage 1: Hard Filter Logic
+       ========================================================================== */
+    function getSelectedValues(container) {
+      return Array.from(container.querySelectorAll('input[type="checkbox"]:checked')).map((el) => el.value);
+    }
+
+    function passesHardFilters(item) {
+      const f = item.filters || {};
+
+      // Budget ceiling check
+      const selectedBudget = budgetSelect.value;
+      if (selectedBudget !== "all") {
+        const maxRank = BUDGET_TIER_RANK[selectedBudget] || 3;
+        const itemRank = BUDGET_TIER_RANK[f.budgetTier] || 99;
+        if (itemRank > maxRank) return false;
+      }
+
+      // Visa models: must support at least one selected visa model
+      const selectedVisas = getSelectedValues(visaFiltersEl);
+      if (selectedVisas.length > 0) {
+        const itemVisas = Array.isArray(f.visaModels) ? f.visaModels : [];
+        const hasAny = selectedVisas.some((v) => itemVisas.includes(v));
+        if (!hasAny) return false;
+      }
+
+      // Climate tags: must include all selected climate tags
+      const selectedClimates = getSelectedValues(climateFiltersEl);
+      if (selectedClimates.length > 0) {
+        const itemClimates = Array.isArray(f.climateTags) ? f.climateTags : [];
+        const hasAll = selectedClimates.every((c) => itemClimates.includes(c));
+        if (!hasAll) return false;
+      }
+
+      // Hard red lines
+      if (reqEnglishEl.checked && f.englishBasicsFriendly !== true) return false;
+      if (reqInternetEl.checked && f.reliableInternet !== true) return false;
+
+      return true;
+    }
+
+    /* ==========================================================================
+       Stage 2: Weighted Scoring with TBD Exclusion Rule
+       ========================================================================== */
+    function calculateScore(item) {
+      let weightedSum = 0;
+      let maxPossibleWeightedSum = 0;
+      let scoredCount = 0;
+
+      PILLARS.forEach((p) => {
+        const raw = item.scores ? item.scores[p.key] : null;
+        if (raw !== null && raw !== undefined && typeof raw === "number" && !Number.isNaN(raw)) {
+          const w = weights[p.key];
+          weightedSum += raw * w;
+          maxPossibleWeightedSum += 10 * w;
+          scoredCount += 1;
+        }
+      });
+
+      const percentage = maxPossibleWeightedSum > 0
+        ? Math.round((weightedSum / maxPossibleWeightedSum) * 100)
+        : 0;
+
+      return {
+        percentage,
+        scoredCount,
+        totalPillars: PILLARS.length
+      };
+    }
+
+    /* ==========================================================================
+       Render Ranked Cards
+       ========================================================================== */
+    function renderResults() {
+      const allItems = Array.isArray(currentDataset.jurisdictions) ? currentDataset.jurisdictions : [];
+      const filtered = allItems
+        .filter(passesHardFilters)
+        .map((item) => ({
+          item,
+          calc: calculateScore(item)
+        }))
+        .sort((a, b) => b.calc.percentage - a.calc.percentage);
+
+      resultsCountEl.innerHTML = `Showing ${filtered.length} of ${allItems.length} jurisdictions` +
+        (filtered.length < allItems.length ? ` <span>(${allItems.length - filtered.length} filtered out)</span>` : "");
+
+      if (filtered.length === 0) {
+        cardsContainer.innerHTML = `
+          <div class="empty-state">
+            <h3>No jurisdictions match all selected hard filters</h3>
+            <p>Try loosening your budget ceiling, visa model, or climate requirements to see candidates again.</p>
+            <button type="button" class="btn btn-primary" onclick="resetFiltersOnly()">Reset Hard Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      cardsContainer.innerHTML = filtered.map(({ item, calc }, index) => {
+        const rank = index + 1;
+        const isSelected = compareIds.has(item.id);
+        const f = item.filters || {};
+        const notes = item.notes || {};
+
+        const pillarsHtml = PILLARS.map((p) => {
+          const val = item.scores ? item.scores[p.key] : null;
+          const isTbd = val === null || val === undefined || typeof val !== "number";
+          if (isTbd) {
+            return `
+              <div class="pillar-row">
+                <div class="pillar-label-row">
+                  <span>${escapeHtml(p.label)}</span>
+                  <span class="tbd-badge">TBD</span>
+                </div>
+                <div class="bar-track is-tbd" title="Not yet scored — excluded from denominator"></div>
+              </div>
+            `;
+          }
+          const widthPct = Math.max(0, Math.min(100, val * 10));
+          return `
+            <div class="pillar-row">
+              <div class="pillar-label-row">
+                <span>${escapeHtml(p.label)}</span>
+                <span class="pillar-score-num">${val}/10</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: ${widthPct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const tagsHtml = [
+          ...(f.visaModels || []).map((v) => `<span class="tag">${escapeHtml(TAG_LABELS[v] || v)}</span>`),
+          ...(f.climateTags || []).map((c) => `<span class="tag">${escapeHtml(TAG_LABELS[c] || c)}</span>`)
+        ].join("");
+
+        return `
+          <article class="j-card ${isSelected ? "selected-compare" : ""}" data-id="${escapeHtml(item.id)}">
+            <div class="j-card-top">
+              <div class="j-identity">
+                <div class="rank-badge ${rank === 1 ? "top-1" : ""}">#${rank}</div>
+                <div>
+                  <h3 class="j-name">${escapeHtml(item.name)}</h3>
+                  <div class="j-meta">
+                    <span>${escapeHtml(item.region || "")}</span>
+                    <span class="meta-pill">~$${Number(f.monthlyEstimateUsd || 0).toLocaleString()} / mo</span>
+                    ${f.englishBasicsFriendly ? `<span class="meta-pill">English friendly</span>` : ""}
+                    ${f.reliableInternet ? `<span class="meta-pill">Reliable internet</span>` : ""}
+                  </div>
+                </div>
+              </div>
+
+              <div class="score-summary">
+                <div class="score-pct">${calc.percentage}%</div>
+                <div class="score-sub">${calc.scoredCount}/${calc.totalPillars} pillars scored</div>
+              </div>
+            </div>
+
+            <div class="pillars-grid">
+              ${pillarsHtml}
+            </div>
+
+            <div class="notes-grid">
+              <div class="note-box note-best">
+                <strong>Best For</strong>
+                ${escapeHtml(notes.bestFor || "—")}
+              </div>
+              <div class="note-box note-watch">
+                <strong>Watch Out For</strong>
+                ${escapeHtml(notes.watchOutFor || "—")}
+              </div>
+            </div>
+
+            <div class="j-card-footer">
+              <div class="tag-list">${tagsHtml}</div>
+              <label class="compare-toggle ${isSelected ? "checked" : ""}">
+                <input
+                  type="checkbox"
+                  class="compare-checkbox"
+                  data-id="${escapeHtml(item.id)}"
+                  ${isSelected ? "checked" : ""}
+                />
+                <span>${isSelected ? "Selected for Compare" : "Compare"}</span>
+              </label>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      cardsContainer.querySelectorAll(".compare-checkbox").forEach((cb) => {
+        cb.addEventListener("change", (e) => {
+          const id = e.target.dataset.id;
+          if (e.target.checked) {
+            if (compareIds.size >= 3) {
+              e.target.checked = false;
+              showToast("You can compare up to 3 jurisdictions at a time.");
+              return;
+            }
+            compareIds.add(id);
+          } else {
+            compareIds.delete(id);
+          }
+          renderResults();
+          updateCompareBar();
+        });
+      });
+    }
+
+    /* ==========================================================================
+       Compare Bar & Side-by-Side Modal
+       ========================================================================== */
+    function updateCompareBar() {
+      const count = compareIds.size;
+      compareCountEl.textContent = String(count);
+
+      if (count === 0) {
+        compareBar.classList.remove("visible");
+        return;
+      }
+
+      compareBar.classList.add("visible");
+      const selectedItems = (currentDataset.jurisdictions || []).filter((j) => compareIds.has(j.id));
+      compareChipsEl.innerHTML = selectedItems
+        .map((j) => `<span class="compare-chip">${escapeHtml(j.name)}</span>`)
+        .join("");
+
+      openCompareBtn.disabled = count < 2;
+      openCompareBtn.textContent = count < 2 ? "Select 1 more to compare" : `Compare ${count} Side-by-Side`;
+    }
+
+    function openCompareModal() {
+      const selectedItems = (currentDataset.jurisdictions || []).filter((j) => compareIds.has(j.id));
+      if (selectedItems.length < 2) return;
+
+      const headerCells = selectedItems.map((j) => {
+        const calc = calculateScore(j);
+        return `<th>${escapeHtml(j.name)}<div style="font-size:0.8rem; color:var(--accent-emerald); margin-top:2px;">${calc.percentage}% (${calc.scoredCount}/${calc.totalPillars} scored)</div></th>`;
+      }).join("");
+
+      const pillarRows = PILLARS.map((p) => {
+        const cells = selectedItems.map((j) => {
+          const val = j.scores ? j.scores[p.key] : null;
+          if (val === null || val === undefined || typeof val !== "number") {
+            return `<td><span class="tbd-badge">TBD</span> <span style="font-size:0.75rem; color:var(--text-muted);">(excluded)</span></td>`;
+          }
+          return `<td><strong>${val} / 10</strong></td>`;
+        }).join("");
+        return `<tr><td class="row-label">${escapeHtml(p.label)}</td>${cells}</tr>`;
+      }).join("");
+
+      const makeRow = (label, fn) => {
+        const cells = selectedItems.map((j) => `<td>${fn(j)}</td>`).join("");
+        return `<tr><td class="row-label">${escapeHtml(label)}</td>${cells}</tr>`;
+      };
+
+      compareTableContainer.innerHTML = `
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th class="row-label">Attribute</th>
+              ${headerCells}
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="section-row"><td colspan="${selectedItems.length + 1}">Stage 2 · Weighted Scoring Pillars</td></tr>
+            ${pillarRows}
+
+            <tr class="section-row"><td colspan="${selectedItems.length + 1}">Stage 1 · Logistics &amp; Filters</td></tr>
+            ${makeRow("Est. Monthly Cost", (j) => `<strong>$${Number((j.filters || {}).monthlyEstimateUsd || 0).toLocaleString()}</strong> / mo`)}
+            ${makeRow("Budget Tier", (j) => escapeHtml((j.filters || {}).budgetTier || "—"))}
+            ${makeRow("Visa Models", (j) => ((j.filters || {}).visaModels || []).map((v) => escapeHtml(TAG_LABELS[v] || v)).join(", "))}
+            ${makeRow("Climate / Env", (j) => ((j.filters || {}).climateTags || []).map((c) => escapeHtml(TAG_LABELS[c] || c)).join(", "))}
+            ${makeRow("English Basics", (j) => (j.filters || {}).englishBasicsFriendly ? "Yes" : "No")}
+            ${makeRow("Reliable Internet", (j) => (j.filters || {}).reliableInternet ? "Yes" : "No")}
+
+            <tr class="section-row"><td colspan="${selectedItems.length + 1}">Notes</td></tr>
+            ${makeRow("Best For", (j) => escapeHtml((j.notes || {}).bestFor || "—"))}
+            ${makeRow("Watch Out For", (j) => escapeHtml((j.notes || {}).watchOutFor || "—"))}
+          </tbody>
+        </table>
+      `;
+
+      compareModal.classList.add("open");
+    }
+
+    function closeCompareModal() {
+      compareModal.classList.remove("open");
+    }
+
+    /* ==========================================================================
+       Reset Helpers
+       ========================================================================== */
+    function resetFiltersOnly() {
+      budgetSelect.value = "all";
+      visaFiltersEl.querySelectorAll('input[type="checkbox"]').forEach((cb) => { cb.checked = false; });
+      climateFiltersEl.querySelectorAll('input[type="checkbox"]').forEach((cb) => { cb.checked = false; });
+      reqEnglishEl.checked = false;
+      reqInternetEl.checked = false;
+      renderResults();
+    }
+
+    function resetAll() {
+      weights = {
+        costPurchasingPower: 2,
+        entryRenewalFriction: 2,
+        ruleOfLawAutonomy: 2,
+        digitalPhysicalMobility: 2,
+        socialLifestyleFit: 2
+      };
+      renderSliders();
+      resetFiltersOnly();
+      showToast("Filters and weights reset to defaults.");
+    }
+
+    /* ==========================================================================
+       Custom JSON Loader
+       ========================================================================== */
+    jsonFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!parsed || !Array.isArray(parsed.jurisdictions)) {
+            throw new Error("JSON must include a 'jurisdictions' array.");
+          }
+          currentDataset = parsed;
+          compareIds.clear();
+          updateCompareBar();
+          renderResults();
+          jsonStatus.textContent = `Loaded ${parsed.jurisdictions.length} jurisdictions from ${file.name}.`;
+          jsonStatus.className = "status-msg ok";
+          restoreDefaultBtn.style.display = "inline-flex";
+          showToast(`Loaded ${parsed.jurisdictions.length} custom jurisdictions.`);
+        } catch (err) {
+          jsonStatus.textContent = `Invalid JSON: ${err.message}`;
+          jsonStatus.className = "status-msg err";
+        }
+      };
+      reader.onerror = () => {
+        jsonStatus.textContent = "Could not read file.";
+        jsonStatus.className = "status-msg err";
+      };
+      reader.readAsText(file);
+    });
+
+    restoreDefaultBtn.addEventListener("click", () => {
+      currentDataset = JSON.parse(JSON.stringify(DEFAULT_DATASET));
+      compareIds.clear();
+      jsonFileInput.value = "";
+      jsonStatus.textContent = "Restored default 5 sample locations.";
+      jsonStatus.className = "status-msg ok";
+      restoreDefaultBtn.style.display = "none";
+      updateCompareBar();
+      renderResults();
+    });
+
+    /* ==========================================================================
+       Event Listeners & Initial Render
+       ========================================================================== */
+    budgetSelect.addEventListener("change", renderResults);
+    visaFiltersEl.addEventListener("change", renderResults);
+    climateFiltersEl.addEventListener("change", renderResults);
+    reqEnglishEl.addEventListener("change", renderResults);
+    reqInternetEl.addEventListener("change", renderResults);
+
+    resetFiltersBtn.addEventListener("click", () => {
+      resetFiltersOnly();
+      showToast("Hard filters cleared.");
+    });
+    resetAllTopBtn.addEventListener("click", resetAll);
+
+    clearCompareBtn.addEventListener("click", () => {
+      compareIds.clear();
+      updateCompareBar();
+      renderResults();
+    });
+    openCompareBtn.addEventListener("click", openCompareModal);
+    closeCompareBtn.addEventListener("click", closeCompareModal);
+    compareModal.addEventListener("click", (e) => {
+      if (e.target === compareModal) closeCompareModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && compareModal.classList.contains("open")) {
+        closeCompareModal();
+      }
+    });
+
+    // Expose for inline empty-state button
+    window.resetFiltersOnly = resetFiltersOnly;
+
+    // Initialize UI
+    renderSliders();
+    renderResults();
+    updateCompareBar();
+  </script>
+</body>
+</html>
