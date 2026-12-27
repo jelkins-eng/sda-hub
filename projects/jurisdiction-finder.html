@@ -1087,7 +1087,7 @@
       <!-- Right Column: Results List -->
       <section aria-label="Ranked jurisdiction results">
         <div class="results-toolbar">
-          <div class="results-count" id="resultsCount">Showing 5 of 5 jurisdictions</div>
+          <div class="results-count" id="resultsCount">Showing 10 of 10 jurisdictions</div>
           <div style="font-size: 0.78rem; color: var(--text-muted);">
             Sorted descending by live weighted score
           </div>
@@ -1131,7 +1131,7 @@
 
   <script>
     /* ==========================================================================
-       Embedded Default Dataset (Starter jurisdictions.json)
+       Embedded Default Dataset (10-Location Asia Dataset)
        ========================================================================== */
     const DEFAULT_DATASET = {
       meta: {
@@ -1162,7 +1162,7 @@
           },
           notes: {
             bestFor: "Low-cost coastal base with modern malls, strong fiber internet, and easy walkability.",
-            watchOutFor: "Track visa-exempt entry rules and 90-day reporting closely; heat and humidity peak March–May."
+            watchOutFor: "Track visa-exempt entry rules and 90-day reporting closely; heat and humidity peak March\u2013May."
           }
         },
         {
@@ -1259,6 +1259,126 @@
           notes: {
             bestFor: "High-reliability infrastructure, English-friendly daily life, and easy regional flight connections.",
             watchOutFor: "Slightly higher housing costs than Thailand or Cambodia; socialLifestyleFit is set to null to test TBD handling."
+          }
+        },
+        {
+          id: "ho-chi-minh-city-vn",
+          name: "Ho Chi Minh City, Vietnam",
+          region: "Southeast Asia",
+          filters: {
+            budgetTier: "1000-2000",
+            monthlyEstimateUsd: 1100,
+            visaModels: ["visa-free-short", "renewable-tourist"],
+            climateTags: ["tropical", "urban-walkable"],
+            englishBasicsFriendly: true,
+            reliableInternet: true
+          },
+          scores: {
+            costPurchasingPower: 9,
+            entryRenewalFriction: 6,
+            ruleOfLawAutonomy: 5,
+            digitalPhysicalMobility: 8,
+            socialLifestyleFit: 8
+          },
+          notes: {
+            bestFor: "Fast-paced city energy, standout caf\u00e9 culture, and very high value on apartments and food.",
+            watchOutFor: "Heavy motorbike traffic makes crossing streets an art form; watch 90-day e-visa renewal timing."
+          }
+        },
+        {
+          id: "vientiane-la",
+          name: "Vientiane, Laos",
+          region: "Southeast Asia",
+          filters: {
+            budgetTier: "under-1000",
+            monthlyEstimateUsd: 900,
+            visaModels: ["visa-free-short", "renewable-tourist"],
+            climateTags: ["tropical", "urban-walkable"],
+            englishBasicsFriendly: false,
+            reliableInternet: true
+          },
+          scores: {
+            costPurchasingPower: 8,
+            entryRenewalFriction: 7,
+            ruleOfLawAutonomy: 5,
+            digitalPhysicalMobility: 5,
+            socialLifestyleFit: 6
+          },
+          notes: {
+            bestFor: "Slow, uncrowded riverside pace and a convenient overland gateway between Thailand and China.",
+            watchOutFor: "Fewer direct international flights and less everyday English than major Thai hubs."
+          }
+        },
+        {
+          id: "phnom-penh-kh",
+          name: "Phnom Penh, Cambodia",
+          region: "Southeast Asia",
+          filters: {
+            budgetTier: "under-1000",
+            monthlyEstimateUsd: 980,
+            visaModels: ["visa-free-short", "renewable-tourist", "long-term-residency"],
+            climateTags: ["tropical", "urban-walkable"],
+            englishBasicsFriendly: true,
+            reliableInternet: true
+          },
+          scores: {
+            costPurchasingPower: 9,
+            entryRenewalFriction: 8,
+            ruleOfLawAutonomy: 5,
+            digitalPhysicalMobility: 7,
+            socialLifestyleFit: 7
+          },
+          notes: {
+            bestFor: "Easy long-stay visa extensions, USD-friendly economy, and growing urban amenities.",
+            watchOutFor: "Busy traffic, patchy sidewalks outside central districts, and intense midday heat."
+          }
+        },
+        {
+          id: "taipei-tw",
+          name: "Taipei, Taiwan",
+          region: "East Asia",
+          filters: {
+            budgetTier: "2000-plus",
+            monthlyEstimateUsd: 2100,
+            visaModels: ["visa-free-short", "digital-nomad", "long-term-residency"],
+            climateTags: ["mountain-cooler", "urban-walkable"],
+            englishBasicsFriendly: true,
+            reliableInternet: true
+          },
+          scores: {
+            costPurchasingPower: 6,
+            entryRenewalFriction: 8,
+            ruleOfLawAutonomy: 9,
+            digitalPhysicalMobility: 10,
+            socialLifestyleFit: 8
+          },
+          notes: {
+            bestFor: "World-class transit, top-tier safety, strong rule of law, and fast, reliable fiber internet.",
+            watchOutFor: "Higher apartment rents than Southeast Asia and frequent rain/humidity in winter months."
+          }
+        },
+        {
+          id: "osaka-jp",
+          name: "Osaka, Japan",
+          region: "East Asia",
+          filters: {
+            budgetTier: "2000-plus",
+            monthlyEstimateUsd: 2300,
+            visaModels: ["visa-free-short", "digital-nomad", "long-term-residency"],
+            climateTags: ["mountain-cooler", "coastal", "urban-walkable"],
+            englishBasicsFriendly: false,
+            reliableInternet: true
+          },
+          scores: {
+            costPurchasingPower: 6,
+            entryRenewalFriction: 7,
+            ruleOfLawAutonomy: 9,
+            digitalPhysicalMobility: 10,
+            socialLifestyleFit: 8
+          },
+          notes: {
+            bestFor: "Outstanding public transit, safety, food scene, and lower living costs than Tokyo.",
+            watchOutFor: "Short-term furnished housing requires planning, and Japanese helps outside main transit hubs."
           }
         }
       ]

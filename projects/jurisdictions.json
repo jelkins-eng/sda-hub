@@ -1,0 +1,250 @@
+{
+  "meta": {
+    "version": "1.1",
+    "lastUpdated": "2026-12-27",
+    "scale": "0-10",
+    "notes": "Null values are treated as TBD and excluded from the weighted average denominator."
+  },
+  "jurisdictions": [
+    {
+      "id": "pattaya-th",
+      "name": "Pattaya, Thailand",
+      "region": "Southeast Asia",
+      "filters": {
+        "budgetTier": "1000-2000",
+        "monthlyEstimateUsd": 1250,
+        "visaModels": ["visa-free-short", "renewable-tourist", "digital-nomad"],
+        "climateTags": ["coastal", "tropical", "urban-walkable"],
+        "englishBasicsFriendly": true,
+        "reliableInternet": true
+      },
+      "scores": {
+        "costPurchasingPower": 9,
+        "entryRenewalFriction": 7,
+        "ruleOfLawAutonomy": 6,
+        "digitalPhysicalMobility": 8,
+        "socialLifestyleFit": 8
+      },
+      "notes": {
+        "bestFor": "Low-cost coastal base with modern malls, strong fiber internet, and easy walkability.",
+        "watchOutFor": "Track visa-exempt entry rules and 90-day reporting closely; heat and humidity peak March–May."
+      }
+    },
+    {
+      "id": "chiang-mai-th",
+      "name": "Chiang Mai, Thailand",
+      "region": "Southeast Asia",
+      "filters": {
+        "budgetTier": "under-1000",
+        "monthlyEstimateUsd": 950,
+        "visaModels": ["visa-free-short", "renewable-tourist", "digital-nomad"],
+        "climateTags": ["mountain-cooler", "tropical", "urban-walkable"],
+        "englishBasicsFriendly": true,
+        "reliableInternet": true
+      },
+      "scores": {
+        "costPurchasingPower": 9,
+        "entryRenewalFriction": 7,
+        "ruleOfLawAutonomy": 6,
+        "digitalPhysicalMobility": 7,
+        "socialLifestyleFit": 9
+      },
+      "notes": {
+        "bestFor": "Quiet, budget-friendly creative work with strong coffee-shop and coworking infrastructure.",
+        "watchOutFor": "Annual burning season brings poor air quality roughly from February through April."
+      }
+    },
+    {
+      "id": "angeles-city-ph",
+      "name": "Angeles City, Philippines",
+      "region": "Southeast Asia",
+      "filters": {
+        "budgetTier": "1000-2000",
+        "monthlyEstimateUsd": 1150,
+        "visaModels": ["visa-free-short", "renewable-tourist"],
+        "climateTags": ["tropical", "urban-walkable"],
+        "englishBasicsFriendly": true,
+        "reliableInternet": true
+      },
+      "scores": {
+        "costPurchasingPower": 8,
+        "entryRenewalFriction": 9,
+        "ruleOfLawAutonomy": 6,
+        "digitalPhysicalMobility": 6,
+        "socialLifestyleFit": 7
+      },
+      "notes": {
+        "bestFor": "Widespread English fluency and straightforward tourist visa extensions for multi-month stays.",
+        "watchOutFor": "Variable sidewalk walkability and occasional local power or internet hiccups."
+      }
+    },
+    {
+      "id": "siem-reap-kh",
+      "name": "Siem Reap, Cambodia",
+      "region": "Southeast Asia",
+      "filters": {
+        "budgetTier": "under-1000",
+        "monthlyEstimateUsd": 850,
+        "visaModels": ["visa-free-short", "renewable-tourist", "long-term-residency"],
+        "climateTags": ["tropical", "urban-walkable"],
+        "englishBasicsFriendly": true,
+        "reliableInternet": true
+      },
+      "scores": {
+        "costPurchasingPower": 9,
+        "entryRenewalFriction": 8,
+        "ruleOfLawAutonomy": 5,
+        "digitalPhysicalMobility": 6,
+        "socialLifestyleFit": 7
+      },
+      "notes": {
+        "bestFor": "Ultra-low monthly burn rate, relaxed pace, and dual-currency (USD/riel) convenience.",
+        "watchOutFor": "Smaller international transit hub and limited specialist healthcare compared to Thailand."
+      }
+    },
+    {
+      "id": "penang-my",
+      "name": "George Town (Penang), Malaysia",
+      "region": "Southeast Asia",
+      "filters": {
+        "budgetTier": "1000-2000",
+        "monthlyEstimateUsd": 1450,
+        "visaModels": ["visa-free-short", "digital-nomad", "long-term-residency"],
+        "climateTags": ["coastal", "tropical", "urban-walkable"],
+        "englishBasicsFriendly": true,
+        "reliableInternet": true
+      },
+      "scores": {
+        "costPurchasingPower": 7,
+        "entryRenewalFriction": 8,
+        "ruleOfLawAutonomy": 7,
+        "digitalPhysicalMobility": 9,
+        "socialLifestyleFit": null
+      },
+      "notes": {
+        "bestFor": "High-reliability infrastructure, English-friendly daily life, and easy regional flight connections.",
+        "watchOutFor": "Slightly higher housing costs than Thailand or Cambodia; socialLifestyleFit is set to null to test TBD handling."
+      }
+    },
+    {
+      "id": "ho-chi-minh-city-vn",
+      "name": "Ho Chi Minh City, Vietnam",
+      "region": "Southeast Asia",
+      "filters": {
+        "budgetTier": "1000-2000",
+        "monthlyEstimateUsd": 1100,
+        "visaModels": ["visa-free-short", "renewable-tourist"],
+        "climateTags": ["tropical", "urban-walkable"],
+        "englishBasicsFriendly": true,
+        "reliableInternet": true
+      },
+      "scores": {
+        "costPurchasingPower": 9,
+        "entryRenewalFriction": 6,
+        "ruleOfLawAutonomy": 5,
+        "digitalPhysicalMobility": 8,
+        "socialLifestyleFit": 8
+      },
+      "notes": {
+        "bestFor": "Fast-paced city energy, standout café culture, and very high value on apartments and food.",
+        "watchOutFor": "Heavy motorbike traffic makes crossing streets an art form; watch 90-day e-visa renewal timing."
+      }
+    },
+    {
+      "id": "vientiane-la",
+      "name": "Vientiane, Laos",
+      "region": "Southeast Asia",
+      "filters": {
+        "budgetTier": "under-1000",
+        "monthlyEstimateUsd": 900,
+        "visaModels": ["visa-free-short", "renewable-tourist"],
+        "climateTags": ["tropical", "urban-walkable"],
+        "englishBasicsFriendly": false,
+        "reliableInternet": true
+      },
+      "scores": {
+        "costPurchasingPower": 8,
+        "entryRenewalFriction": 7,
+        "ruleOfLawAutonomy": 5,
+        "digitalPhysicalMobility": 5,
+        "socialLifestyleFit": 6
+      },
+      "notes": {
+        "bestFor": "Slow, uncrowded riverside pace and a convenient overland gateway between Thailand and China.",
+        "watchOutFor": "Fewer direct international flights and less everyday English than major Thai hubs."
+      }
+    },
+    {
+      "id": "phnom-penh-kh",
+      "name": "Phnom Penh, Cambodia",
+      "region": "Southeast Asia",
+      "filters": {
+        "budgetTier": "under-1000",
+        "monthlyEstimateUsd": 980,
+        "visaModels": ["visa-free-short", "renewable-tourist", "long-term-residency"],
+        "climateTags": ["tropical", "urban-walkable"],
+        "englishBasicsFriendly": true,
+        "reliableInternet": true
+      },
+      "scores": {
+        "costPurchasingPower": 9,
+        "entryRenewalFriction": 8,
+        "ruleOfLawAutonomy": 5,
+        "digitalPhysicalMobility": 7,
+        "socialLifestyleFit": 7
+      },
+      "notes": {
+        "bestFor": "Easy long-stay visa extensions, USD-friendly economy, and growing urban amenities.",
+        "watchOutFor": "Busy traffic, patchy sidewalks outside central districts, and intense midday heat."
+      }
+    },
+    {
+      "id": "taipei-tw",
+      "name": "Taipei, Taiwan",
+      "region": "East Asia",
+      "filters": {
+        "budgetTier": "2000-plus",
+        "monthlyEstimateUsd": 2100,
+        "visaModels": ["visa-free-short", "digital-nomad", "long-term-residency"],
+        "climateTags": ["mountain-cooler", "urban-walkable"],
+        "englishBasicsFriendly": true,
+        "reliableInternet": true
+      },
+      "scores": {
+        "costPurchasingPower": 6,
+        "entryRenewalFriction": 8,
+        "ruleOfLawAutonomy": 9,
+        "digitalPhysicalMobility": 10,
+        "socialLifestyleFit": 8
+      },
+      "notes": {
+        "bestFor": "World-class transit, top-tier safety, strong rule of law, and fast, reliable fiber internet.",
+        "watchOutFor": "Higher apartment rents than Southeast Asia and frequent rain/humidity in winter months."
+      }
+    },
+    {
+      "id": "osaka-jp",
+      "name": "Osaka, Japan",
+      "region": "East Asia",
+      "filters": {
+        "budgetTier": "2000-plus",
+        "monthlyEstimateUsd": 2300,
+        "visaModels": ["visa-free-short", "digital-nomad", "long-term-residency"],
+        "climateTags": ["mountain-cooler", "coastal", "urban-walkable"],
+        "englishBasicsFriendly": false,
+        "reliableInternet": true
+      },
+      "scores": {
+        "costPurchasingPower": 6,
+        "entryRenewalFriction": 7,
+        "ruleOfLawAutonomy": 9,
+        "digitalPhysicalMobility": 10,
+        "socialLifestyleFit": 8
+      },
+      "notes": {
+        "bestFor": "Outstanding public transit, safety, food scene, and lower living costs than Tokyo.",
+        "watchOutFor": "Short-term furnished housing requires planning, and Japanese helps outside main transit hubs."
+      }
+    }
+  ]
+}
